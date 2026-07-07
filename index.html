@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V Strong Fitness | Madurai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0a0a0a;
+    --charcoal:#161616;
+    --card:#1d1d1d;
+    --yellow:#FFC400;
+    --yellow-dim:#a87f00;
+    --white:#f5f5f5;
+    --gray:#9a9a9a;
+    --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--black);
+    color:var(--white);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.brand{font-family:'Bebas Neue',sans-serif;letter-spacing:1px;}
+  a{text-decoration:none;color:inherit;}
+  img{max-width:100%;display:block;}
+
+  /* ===== NAV ===== */
+  header{
+    position:fixed;top:0;left:0;width:100%;z-index:999;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 6%;
+    background:rgba(10,10,10,0.75);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,196,0,0.15);
+    transition:.3s;
+  }
+  .logo-group{display:flex;align-items:center;gap:12px;}
+  .logo-group img{width:48px;height:48px;border-radius:50%;}
+  .brand{font-size:1.6rem;color:var(--yellow);}
+  nav ul{display:flex;gap:32px;list-style:none;}
+  nav a{font-size:.9rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--white);transition:.25s;}
+  nav a:hover{color:var(--yellow);}
+  .nav-cta{
+    background:var(--yellow);color:#101010;padding:10px 24px;border-radius:50px;
+    font-weight:700;text-transform:uppercase;font-size:.85rem;letter-spacing:1px;
+  }
+  .nav-cta:hover{background:#fff;}
+  .menu-toggle{display:none;font-size:1.6rem;color:var(--yellow);cursor:pointer;background:none;border:none;}
+
+  @media(max-width:860px){
+    nav ul{position:fixed;top:72px;right:0;flex-direction:column;background:var(--charcoal);
+      width:220px;padding:24px;gap:20px;transform:translateX(110%);transition:.35s;border-left:2px solid var(--yellow);}
+    nav ul.open{transform:translateX(0);}
+    .menu-toggle{display:block;}
+    .nav-cta{display:none;}
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;min-height:100vh;display:flex;align-items:center;
+    padding:140px 6% 80px;
+    background:
+      radial-gradient(circle at 80% 20%, rgba(255,196,0,0.18), transparent 60%),
+      linear-gradient(180deg,#0a0a0a 0%, #111 100%);
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:repeating-linear-gradient(45deg, rgba(255,196,0,0.025) 0 2px, transparent 2px 30px);
+    pointer-events:none;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;width:100%;z-index:2;}
+  .eyebrow{color:var(--yellow);font-weight:700;letter-spacing:3px;font-size:.8rem;text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:10px;}
+  .eyebrow::before{content:"";width:30px;height:2px;background:var(--yellow);display:inline-block;}
+  .hero h1{font-size:clamp(3rem,7vw,5.5rem);line-height:1.05;color:#fff;}
+  .hero h1 span{color:var(--yellow);}
+  .hero p.lead{margin-top:22px;color:var(--gray);font-size:1.1rem;max-width:480px;line-height:1.6;}
+  .hero-btns{margin-top:36px;display:flex;gap:18px;flex-wrap:wrap;}
+  .btn{
+    padding:16px 34px;border-radius:50px;font-weight:700;text-transform:uppercase;
+    font-size:.85rem;letter-spacing:1px;display:inline-block;transition:.25s;cursor:pointer;border:none;
+  }
+  .btn-primary{background:var(--yellow);color:#101010;}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(255,196,0,0.3);}
+  .btn-outline{border:2px solid var(--yellow);color:var(--yellow);background:transparent;}
+  .btn-outline:hover{background:var(--yellow);color:#101010;}
+  .hero-stats{display:flex;gap:34px;margin-top:50px;}
+  .hero-stats div h3{color:var(--yellow);font-size:2rem;}
+  .hero-stats div p{color:var(--gray);font-size:.8rem;text-transform:uppercase;letter-spacing:1px;}
+  .hero-visual{position:relative;}
+  .hero-visual .frame{
+    border-radius:var(--radius);overflow:hidden;border:2px solid rgba(255,196,0,0.3);
+    box-shadow:0 30px 60px rgba(0,0,0,0.5);
+  }
+  .hero-visual .badge{
+    position:absolute;bottom:-25px;left:-25px;background:var(--yellow);color:#101010;
+    padding:18px 22px;border-radius:var(--radius);font-weight:800;text-align:center;
+    box-shadow:0 15px 30px rgba(0,0,0,.4);
+  }
+  .hero-visual .badge span{display:block;font-family:'Bebas Neue';font-size:1.6rem;}
+
+  @media(max-width:860px){
+    .hero-grid{grid-template-columns:1fr;text-align:center;}
+    .eyebrow{justify-content:center;}
+    .hero p.lead{margin:22px auto 0;}
+    .hero-btns,.hero-stats{justify-content:center;}
+    .hero-visual{margin-top:40px;}
+  }
+
+  section{padding:110px 6%;}
+  .section-head{text-align:center;max-width:680px;margin:0 auto 60px;}
+  .section-head .eyebrow{justify-content:center;}
+  .section-head h2{font-size:clamp(2.2rem,5vw,3.2rem);color:#fff;}
+  .section-head h2 span{color:var(--yellow);}
+  .section-head p{color:var(--gray);margin-top:14px;}
+
+  /* ===== PROGRAMS ===== */
+  .programs{background:var(--charcoal);}
+  .program-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;}
+  .program-card{
+    background:var(--card);border-radius:var(--radius);overflow:hidden;
+    border:1px solid rgba(255,255,255,0.06);transition:.3s;position:relative;
+  }
+  .program-card:hover{transform:translateY(-8px);border-color:var(--yellow);}
+  .program-card .img-wrap{height:230px;overflow:hidden;position:relative;}
+  .program-card img{width:100%;height:100%;object-fit:cover;transition:.4s;}
+  .program-card:hover img{transform:scale(1.08);}
+  .program-num{
+    position:absolute;top:16px;left:16px;background:var(--yellow);color:#101010;
+    width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-family:'Bebas Neue';font-size:1.2rem;z-index:2;
+  }
+  .program-body{padding:26px;}
+  .program-body h3{font-size:1.5rem;color:#fff;margin-bottom:10px;}
+  .program-body p{color:var(--gray);font-size:.92rem;line-height:1.55;margin-bottom:20px;}
+  .tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;}
+  .tag{background:rgba(255,196,0,0.1);color:var(--yellow);font-size:.72rem;padding:5px 12px;border-radius:30px;text-transform:uppercase;letter-spacing:.5px;}
+  .hit-it{color:var(--yellow);font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:1px;display:inline-flex;align-items:center;gap:6px;}
+  .hit-it::after{content:"→";transition:.25s;}
+  .program-card:hover .hit-it::after{transform:translateX(5px);}
+
+  @media(max-width:860px){.program-grid{grid-template-columns:1fr;}}
+
+  /* ===== TRAINERS ===== */
+  .trainers{}
+  .trainer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;}
+  .trainer-card{
+    background:var(--card);border-radius:var(--radius);overflow:hidden;text-align:center;
+    border:1px solid rgba(255,255,255,0.06);transition:.3s;
+  }
+  .trainer-card:hover{border-color:var(--yellow);transform:translateY(-6px);}
+  .trainer-img{height:340px;overflow:hidden;}
+  .trainer-img img{width:100%;height:100%;object-fit:cover;}
+  .trainer-card h3{margin:22px 0 4px;font-size:1.4rem;color:#fff;}
+  .trainer-card .role{color:var(--yellow);font-size:.8rem;text-transform:uppercase;letter-spacing:1.5px;font-weight:700;margin-bottom:22px;display:block;}
+
+  @media(max-width:860px){.trainer-grid{grid-template-columns:1fr;}}
+
+  /* ===== BENEFITS ===== */
+  .benefits{background:var(--charcoal);}
+  .benefit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .benefit-card{
+    background:var(--card);padding:34px 28px;border-radius:var(--radius);
+    border:1px solid rgba(255,255,255,0.06);transition:.3s;
+  }
+  .benefit-card:hover{border-color:var(--yellow);}
+  .benefit-icon{
+    width:52px;height:52px;border-radius:12px;background:rgba(255,196,0,0.12);
+    display:flex;align-items:center;justify-content:center;color:var(--yellow);font-size:1.5rem;margin-bottom:18px;
+  }
+  .benefit-card h3{font-size:1.2rem;color:#fff;margin-bottom:8px;}
+  .benefit-card p{color:var(--gray);font-size:.9rem;line-height:1.5;}
+  @media(max-width:860px){.benefit-grid{grid-template-columns:1fr;}}
+
+  /* ===== GALLERY / SHOWCASE ===== */
+  .showcase{}
+  .showcase-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  .showcase-grid .g1{grid-column:span 2;grid-row:span 2;}
+  .showcase img{width:100%;height:100%;object-fit:cover;border-radius:var(--radius);border:1px solid rgba(255,196,0,0.15);}
+  .showcase-grid > div{overflow:hidden;border-radius:var(--radius);}
+  @media(max-width:860px){
+    .showcase-grid{grid-template-columns:repeat(2,1fr);}
+    .showcase-grid .g1{grid-column:span 2;grid-row:span 1;}
+  }
+
+  /* ===== PRICING ===== */
+  .pricing-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:30px;max-width:820px;margin:0 auto;}
+  .price-card{
+    background:var(--card);border-radius:var(--radius);padding:40px 34px;
+    border:1px solid rgba(255,255,255,0.06);position:relative;
+  }
+  .price-card.featured{border:2px solid var(--yellow);background:linear-gradient(160deg,#1d1d1d,#221a00);}
+  .featured-tag{
+    position:absolute;top:-14px;right:30px;background:var(--yellow);color:#101010;
+    padding:6px 16px;border-radius:30px;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;
+  }
+  .price-card h3{font-size:1.3rem;color:#fff;margin-bottom:6px;}
+  .price-card .price{font-family:'Bebas Neue';font-size:3rem;color:var(--yellow);margin:14px 0 4px;}
+  .price-card .price small{font-size:1rem;color:var(--gray);font-family:'Inter';}
+  .price-card ul{list-style:none;margin:26px 0 30px;}
+  .price-card li{color:var(--gray);font-size:.92rem;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;gap:10px;}
+  .price-card li::before{content:"✓";color:var(--yellow);font-weight:800;}
+  @media(max-width:860px){.pricing-grid{grid-template-columns:1fr;}}
+
+  /* ===== SIGNUP ===== */
+  .signup{
+    background:linear-gradient(160deg,#161200,#0a0a0a);
+    border-top:1px solid rgba(255,196,0,0.15);border-bottom:1px solid rgba(255,196,0,0.15);
+  }
+  .signup-wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;max-width:1100px;margin:0 auto;}
+  .signup-form{background:var(--card);padding:40px;border-radius:var(--radius);border:1px solid rgba(255,255,255,0.07);}
+  .signup-form h3{color:#fff;font-size:1.5rem;margin-bottom:24px;}
+  .field{margin-bottom:18px;}
+  .field label{display:block;font-size:.8rem;color:var(--gray);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px;}
+  .field input{
+    width:100%;padding:14px 16px;border-radius:10px;border:1px solid rgba(255,255,255,0.1);
+    background:#101010;color:#fff;font-size:.95rem;
+  }
+  .field input:focus{outline:2px solid var(--yellow);border-color:transparent;}
+  .signup-form .btn{width:100%;margin-top:6px;}
+  .form-msg{font-size:.85rem;margin-top:14px;display:none;}
+  .form-msg.success{color:#7ee787;display:block;}
+  .login-link{display:block;text-align:center;margin-top:18px;color:var(--gray);font-size:.85rem;}
+  .login-link a{color:var(--yellow);font-weight:600;}
+  .signup-copy h2{font-size:clamp(2rem,4.5vw,2.8rem);color:#fff;margin-bottom:18px;}
+  .signup-copy span{color:var(--yellow);}
+  .signup-copy p{color:var(--gray);line-height:1.6;}
+  @media(max-width:860px){.signup-wrap{grid-template-columns:1fr;}}
+
+  /* ===== CONTACT ===== */
+  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1000px;margin:0 auto;}
+  .contact-card{
+    background:var(--card);padding:30px;border-radius:var(--radius);text-align:center;
+    border:1px solid rgba(255,255,255,0.06);
+  }
+  .contact-card .ico{font-size:1.8rem;color:var(--yellow);margin-bottom:14px;}
+  .contact-card h4{color:#fff;margin-bottom:8px;font-size:1.05rem;}
+  .contact-card p{color:var(--gray);font-size:.9rem;line-height:1.5;}
+  @media(max-width:860px){.contact-grid{grid-template-columns:1fr;}}
+
+  /* ===== FOOTER ===== */
+  footer{background:#070707;padding:50px 6% 30px;border-top:1px solid rgba(255,196,0,0.1);}
+  .footer-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:30px;margin-bottom:30px;}
+  .footer-links{display:flex;gap:26px;flex-wrap:wrap;}
+  .footer-links a{color:var(--gray);font-size:.88rem;}
+  .footer-links a:hover{color:var(--yellow);}
+  .footer-bottom{text-align:center;color:#666;font-size:.8rem;border-top:1px solid rgba(255,255,255,0.06);padding-top:22px;}
+
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+
+  /* =====================================================
+     GYM MANAGEMENT SYSTEM (GMS) — added module
+  ===================================================== */
+  .gms-hidden{display:none !important;}
+
+  /* ---- overlay modal shell (login / add-edit forms) ---- */
+  .gms-overlay{
+    position:fixed;inset:0;background:rgba(5,5,5,0.82);backdrop-filter:blur(4px);
+    z-index:3000;display:flex;align-items:center;justify-content:center;padding:20px;
+  }
+  .gms-modal{
+    background:var(--card);border:1px solid rgba(255,196,0,0.25);border-radius:var(--radius);
+    width:100%;max-width:440px;padding:34px;max-height:90vh;overflow-y:auto;position:relative;
+  }
+  .gms-modal.gms-wide{max-width:640px;}
+  .gms-modal h3{color:#fff;font-size:1.4rem;margin-bottom:6px;}
+  .gms-modal .gms-sub{color:var(--gray);font-size:.85rem;margin-bottom:22px;}
+  .gms-close{
+    position:absolute;top:18px;right:18px;background:none;border:none;color:var(--gray);
+    font-size:1.3rem;cursor:pointer;line-height:1;
+  }
+  .gms-close:hover{color:var(--yellow);}
+  .gms-tabs{display:flex;gap:8px;margin-bottom:22px;background:#101010;padding:5px;border-radius:10px;}
+  .gms-tab{
+    flex:1;text-align:center;padding:10px;border-radius:8px;font-size:.8rem;font-weight:700;
+    text-transform:uppercase;letter-spacing:.5px;color:var(--gray);cursor:pointer;transition:.2s;
+  }
+  .gms-tab.active{background:var(--yellow);color:#101010;}
+  .gms-field{margin-bottom:16px;}
+  .gms-field label{display:block;font-size:.78rem;color:var(--gray);margin-bottom:7px;text-transform:uppercase;letter-spacing:.5px;}
+  .gms-field input,.gms-field select,.gms-field textarea{
+    width:100%;padding:12px 14px;border-radius:9px;border:1px solid rgba(255,255,255,0.1);
+    background:#101010;color:#fff;font-size:.92rem;font-family:inherit;
+  }
+  .gms-field textarea{resize:vertical;min-height:80px;}
+  .gms-field input:focus,.gms-field select:focus,.gms-field textarea:focus{outline:2px solid var(--yellow);border-color:transparent;}
+  .gms-row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .gms-error{color:#ff6b6b;font-size:.82rem;margin-top:10px;display:none;}
+  .gms-error.show{display:block;}
+  .gms-demo-hint{margin-top:18px;padding:12px 14px;background:rgba(255,196,0,0.08);border-radius:9px;font-size:.76rem;color:var(--gray);line-height:1.6;}
+  .gms-demo-hint b{color:var(--yellow);}
+
+  /* ---- main app shell ---- */
+  #gmsApp{
+    position:fixed;inset:0;background:var(--black);z-index:2000;display:flex;
+    font-family:'Inter',sans-serif;
+  }
+  .gms-sidebar{
+    width:250px;flex-shrink:0;background:#0d0d0d;border-right:1px solid rgba(255,196,0,0.12);
+    display:flex;flex-direction:column;padding:22px 0;
+  }
+  .gms-sidebar .gms-brand{
+    padding:0 22px 22px;font-family:'Bebas Neue';font-size:1.4rem;color:var(--yellow);
+    border-bottom:1px solid rgba(255,255,255,0.06);margin-bottom:14px;letter-spacing:1px;
+  }
+  .gms-sidebar .gms-brand small{display:block;color:var(--gray);font-family:'Inter';font-size:.68rem;text-transform:uppercase;letter-spacing:1.5px;margin-top:4px;}
+  .gms-nav{flex:1;overflow-y:auto;}
+  .gms-nav-item{
+    display:flex;align-items:center;gap:12px;padding:13px 22px;color:var(--gray);cursor:pointer;
+    font-size:.86rem;font-weight:600;border-left:3px solid transparent;transition:.2s;
+  }
+  .gms-nav-item:hover{color:#fff;background:rgba(255,255,255,0.03);}
+  .gms-nav-item.active{color:var(--yellow);border-left-color:var(--yellow);background:rgba(255,196,0,0.06);}
+  .gms-nav-item .ic{font-size:1rem;width:20px;text-align:center;}
+  .gms-sidebar-foot{padding:16px 22px 0;border-top:1px solid rgba(255,255,255,0.06);}
+  .gms-userchip{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+  .gms-avatar{
+    width:36px;height:36px;border-radius:50%;background:var(--yellow);color:#101010;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem;flex-shrink:0;
+  }
+  .gms-userchip .name{color:#fff;font-size:.85rem;font-weight:700;}
+  .gms-userchip .role{color:var(--gray);font-size:.72rem;text-transform:uppercase;letter-spacing:.5px;}
+  .gms-logout{
+    width:100%;padding:10px;border-radius:8px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);
+    color:var(--gray);font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;cursor:pointer;
+  }
+  .gms-logout:hover{color:#ff6b6b;border-color:#ff6b6b;}
+
+  .gms-main{flex:1;overflow-y:auto;padding:34px 40px 60px;}
+  .gms-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:14px;}
+  .gms-topbar h2{color:#fff;font-size:1.9rem;}
+  .gms-topbar .gms-sub{color:var(--gray);font-size:.88rem;margin-top:4px;}
+
+  /* stat cards */
+  .gms-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;margin-bottom:30px;}
+  .gms-stat{background:var(--card);border:1px solid rgba(255,255,255,0.06);border-radius:var(--radius);padding:22px;}
+  .gms-stat .k{color:var(--gray);font-size:.76rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+  .gms-stat .v{font-family:'Bebas Neue';font-size:2.1rem;color:var(--yellow);}
+  .gms-stat .v small{font-family:'Inter';font-size:.9rem;color:var(--gray);}
+
+  .gms-card{background:var(--card);border:1px solid rgba(255,255,255,0.06);border-radius:var(--radius);padding:26px;margin-bottom:24px;}
+  .gms-card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px;}
+  .gms-card-head h3{color:#fff;font-size:1.15rem;}
+
+  .gms-btn{
+    padding:10px 20px;border-radius:8px;font-weight:700;font-size:.8rem;text-transform:uppercase;
+    letter-spacing:.5px;cursor:pointer;border:none;transition:.2s;display:inline-flex;align-items:center;gap:6px;
+  }
+  .gms-btn-primary{background:var(--yellow);color:#101010;}
+  .gms-btn-primary:hover{background:#fff;}
+  .gms-btn-outline{background:transparent;border:1.5px solid rgba(255,255,255,0.15);color:var(--gray);}
+  .gms-btn-outline:hover{border-color:var(--yellow);color:var(--yellow);}
+  .gms-btn-danger{background:rgba(255,107,107,0.1);color:#ff6b6b;}
+  .gms-btn-danger:hover{background:#ff6b6b;color:#fff;}
+  .gms-btn-sm{padding:6px 12px;font-size:.72rem;}
+
+  .gms-table-wrap{overflow-x:auto;}
+  table.gms-table{width:100%;border-collapse:collapse;font-size:.87rem;}
+  table.gms-table th{
+    text-align:left;color:var(--gray);text-transform:uppercase;font-size:.7rem;letter-spacing:.7px;
+    padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.1);white-space:nowrap;
+  }
+  table.gms-table td{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,0.05);color:#e8e8e8;white-space:nowrap;}
+  table.gms-table tr:hover td{background:rgba(255,255,255,0.02);}
+  .gms-empty{color:var(--gray);font-size:.88rem;text-align:center;padding:30px 0;}
+
+  .gms-badge{padding:4px 11px;border-radius:30px;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.4px;display:inline-block;}
+  .gms-badge.ok{background:rgba(126,231,135,0.12);color:#7ee787;}
+  .gms-badge.warn{background:rgba(255,196,0,0.12);color:var(--yellow);}
+  .gms-badge.bad{background:rgba(255,107,107,0.12);color:#ff6b6b;}
+  .gms-badge.muted{background:rgba(255,255,255,0.06);color:var(--gray);}
+
+  .gms-actions{display:flex;gap:8px;flex-wrap:wrap;}
+
+  .gms-grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .gms-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  @media(max-width:1000px){.gms-grid2,.gms-grid3{grid-template-columns:1fr;}}
+
+  .gms-tabbar{display:flex;gap:6px;margin-bottom:22px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,0.08);}
+  .gms-tabbar div{
+    padding:11px 18px;color:var(--gray);font-size:.82rem;font-weight:700;cursor:pointer;
+    border-bottom:2px solid transparent;text-transform:uppercase;letter-spacing:.4px;
+  }
+  .gms-tabbar div.active{color:var(--yellow);border-bottom-color:var(--yellow);}
+
+  .gms-toast{
+    position:fixed;bottom:28px;right:28px;background:var(--card);border:1px solid var(--yellow);
+    color:#fff;padding:14px 22px;border-radius:10px;z-index:4000;font-size:.87rem;box-shadow:0 12px 30px rgba(0,0,0,.5);
+    display:flex;align-items:center;gap:10px;
+  }
+  .gms-toast.err{border-color:#ff6b6b;}
+
+  .gms-menu-toggle{display:none;background:none;border:none;color:var(--yellow);font-size:1.4rem;cursor:pointer;}
+  @media(max-width:900px){
+    .gms-sidebar{position:fixed;left:0;top:0;bottom:0;transform:translateX(-105%);transition:.3s;z-index:2100;}
+    .gms-sidebar.open{transform:translateX(0);}
+    .gms-menu-toggle{display:block;}
+    .gms-main{padding:24px 18px 60px;}
+    .gms-topbar h2{font-size:1.5rem;}
+  }
+
+  .gms-progress-item{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.05);}
+  .gms-progress-item:last-child{border-bottom:none;}
+
+  .gms-plan-body,.gms-diet-body{white-space:pre-wrap;color:#e8e8e8;font-size:.88rem;line-height:1.7;}
+
+  /* printable receipt */
+  .gms-receipt{background:#fff;color:#111;border-radius:10px;padding:30px;max-width:420px;margin:0 auto;font-family:'Inter',sans-serif;}
+  .gms-receipt h4{font-family:'Bebas Neue';font-size:1.6rem;color:#101010;letter-spacing:1px;}
+  .gms-receipt .yl{color:#b98a00;}
+  .gms-receipt table{width:100%;margin-top:14px;font-size:.85rem;border-collapse:collapse;}
+  .gms-receipt td{padding:6px 0;border-bottom:1px dashed #ddd;}
+  .gms-receipt .total{font-weight:800;font-size:1.1rem;}
+  @media print{
+    body *{visibility:hidden;}
+    .gms-receipt,.gms-receipt *{visibility:visible;}
+    .gms-receipt{position:fixed;inset:0;margin:0;max-width:100%;border-radius:0;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#top" class="logo-group">
+    <img src="c:\Users\Rubendran p\OneDrive\Pictures\Screenshots\412598924_6868058489982126_1665813864988471236_n.jpg" alt="V Strong Fitness Logo">
+    <span class="brand">V STRONG <span style="color:#fff;">FITNESS</span></span>
+  </a>
+  <nav>
+    <ul id="navList">
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#trainers">Trainers</a></li>
+      <li><a href="#benefits">Benefits</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <a href="#" class="nav-cta" id="portalBtn" style="margin-right:10px;background:transparent;border:2px solid var(--yellow);color:var(--yellow);">Portal Login</a>
+  <a href="#signup" class="nav-cta">Join Us</a>
+  <button class="menu-toggle" id="menuToggle">☰</button>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-grid">
+    <div class="reveal visible">
+      <div class="eyebrow">Estd. 2023 · Madurai</div>
+      <h1>Healthy Body, <span>Healthy Mind.</span><br>Build It Here.</h1>
+      <p class="lead">V Strong Fitness is Madurai's strength and conditioning home — where competitive lifters and first‑timers train side by side under coaches who've actually stood on the stage.</p>
+      <div class="hero-btns">
+        <a href="#signup" class="btn btn-primary">Join Us — ₹7999/yr</a>
+        <a href="#programs" class="btn btn-outline">Explore Programs</a>
+      </div>
+      <div class="hero-stats">
+        <div><h3>3+</h3><p>Years Running</p></div>
+        <div><h3>500+</h3><p>Members Trained</p></div>
+        <div><h3>40+</h3><p>Competition Trophies</p></div>
+      </div>
+    </div>
+    <div class="hero-visual reveal visible">
+      <div class="frame"><img src="c:\Users\Rubendran p\OneDrive\Pictures\Screenshots\Screenshot 2026-06-26 155411.png" alt="V Strong Fitness"></div>
+      <div class="badge"><span>₹7999</span>Yearly Offer</div>
+    </div>
+  </div>
+</section>
+
+<section class="programs" id="programs">
+  <div class="section-head">
+    <div class="eyebrow">What We Offer</div>
+    <h2>Three Ways To <span>Get Stronger</span></h2>
+    <p>Pick a path, or do all three — every program is coached, not just programmed.</p>
+  </div>
+  <div class="program-grid">
+    <div class="program-card reveal">
+      <div class="img-wrap"><span class="program-num">01</span><img src="c:\Users\Rubendran p\OneDrive\Pictures\Screenshots\Screenshot 2026-06-26 155555.png" alt="Power Up"></div>
+      <div class="program-body">
+        <h3>Power Up</h3>
+        <p>Barbell strength work built around the big lifts — squat, bench, deadlift — with progressive overload tracked every session.</p>
+        <div class="tag-row"><span class="tag">Strength</span><span class="tag">Free Weights</span><span class="tag">Muscle Building</span></div>
+        <a href="#signup" class="hit-it">Hit It</a>
+      </div>
+    </div>
+    <div class="program-card reveal">
+      <div class="img-wrap"><span class="program-num">02</span><img src="c:\Users\Rubendran p\OneDrive\Pictures\Screenshots\Screenshot 2026-06-26 154954.png" alt="Be Flexible"></div>
+      <div class="program-body">
+        <h3>Be Flexible</h3>
+        <p>Mobility, stretching and recovery sessions designed to keep your joints honest while your lifts keep climbing.</p>
+        <div class="tag-row"><span class="tag">Mobility</span><span class="tag">Stretching</span><span class="tag">Recovery</span></div>
+        <a href="#signup" class="hit-it">Hit It</a>
+      </div>
+    </div>
+    <div class="program-card reveal">
+      <div class="img-wrap"><span class="program-num">03</span><img src="c:\Users\Rubendran p\OneDrive\Pictures\Screenshots\Screenshot 2026-06-26 170612.png" alt="Super Body Toning"></div>
+      <div class="program-body">
+        <h3>Super Body Toning</h3>
+        <p>High-output conditioning circuits that burn fat and carve definition — full-body, every time, no two sessions alike.</p>
+        <div class="tag-row"><span class="tag">Cardio</span><span class="tag">Fat Burn</span><span class="tag">Toning</span></div>
+        <a href="#signup" class="hit-it">Hit It</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trainers" id="trainers">
+  <div class="section-head">
+    <div class="eyebrow">Meet The Team</div>
+    <h2>Coached By <span>Competitors</span></h2>
+    <p>Real stage experience, real trophies, real coaching — not just a certificate on the wall.</p>
+  </div>
+  <div class="trainer-grid">
+    <div class="trainer-card reveal">
+      <div class="trainer-img"><img src="c:\Users\Rubendran p\OneDrive\Pictures\Screenshots\Screenshot 2026-06-26 171156.png" alt="Coach Maries Vadivelan"></div>
+      <h3>Maries Vadivelan</h3>
+      <span class="role">Head Coach</span>
+    </div>
+    <div class="trainer-card reveal">
+      <div class="trainer-img"><img src="c:\Users\Rubendran p\OneDrive\Pictures\Screenshots\Screenshot 2026-06-26 171450.png" alt="Abdul Rahuman"></div>
+      <h3>Abdul Rahuman</h3>
+      <span class="role">Trainer</span>
+    </div>
+    <div class="trainer-card reveal">
+      <div class="trainer-img"><img src="c:\Users\Rubendran p\OneDrive\Pictures\Screenshots\Screenshot 2026-06-26 171635.png" alt="YOGESH PANDIAN"></div>
+      <h3>YOGESH PANDIAN</h3>
+      <span class="role">Assistant Trainer</span>
+    </div>
+  </div>
+</section>
+
+<section class="benefits" id="benefits">
+  <div class="section-head">
+    <div class="eyebrow">Membership Perks</div>
+    <h2>More Than Just <span>A Gym Floor</span></h2>
+  </div>
+  <div class="benefit-grid">
+    <div class="benefit-card reveal"><div class="benefit-icon">🏋️</div><h3>Customized Plans</h3><p>Programs built around your goals, not a generic template stuck on the wall.</p></div>
+    <div class="benefit-card reveal"><div class="benefit-icon">📞</div><h3>24/7 Support</h3><p>Coaches on call for form checks, schedule changes and motivation when you need it.</p></div>
+    <div class="benefit-card reveal"><div class="benefit-icon">📱</div><h3>Works On Mobile</h3><p>Track sessions and progress from your phone, anywhere, anytime.</p></div>
+    <div class="benefit-card reveal"><div class="benefit-icon">📺</div><h3>Smart TV Ready</h3><p>Follow guided sessions on the big screen at home on rest days.</p></div>
+    <div class="benefit-card reveal"><div class="benefit-icon">💰</div><h3>Affordable Pricing</h3><p>Yearly membership at ₹7999 — no hidden charges, no surprise renewals.</p></div>
+    <div class="benefit-card reveal"><div class="benefit-icon">🔑</div><h3>Easy Access</h3><p>Flexible hours so training fits around your day, not the other way round.</p></div>
+  </div>
+</section>
+
+<section class="showcase">
+  <div class="section-head">
+    <div class="eyebrow">Inside The Gym</div>
+    <h2>Where The <span>Work Happens</span></h2>
+  </div>
+  <div class="showcase-grid">
+    <div class="g1"><img src="c:\Users\Rubendran p\OneDrive\Pictures\Screenshots\Screenshot 2026-06-26 173435.png" alt="Training group"></div>
+    <div><img src="c:\Users\Rubendran p\OneDrive\Pictures\Screenshots\Screenshot 2026-06-26 173902.png" alt="Member training"></div>
+    <div><img src="c:\Users\Rubendran p\OneDrive\Pictures\Screenshots\Screenshot 2026-06-26 155103.png" alt="Competition winner"></div>
+    <div><img src="c:\Users\Rubendran p\OneDrive\Pictures\Screenshots\Screenshot 2026-06-26 155555.png" alt="Trophy shelf"></div>
+    <div><img src="c:\Users\Rubendran p\OneDrive\Pictures\Screenshots\Screenshot 2026-06-26 174123.png" alt="Member posing"></div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="section-head">
+    <div class="eyebrow">Membership</div>
+    <h2>Simple, Honest <span>Pricing</span></h2>
+  </div>
+  <div class="pricing-grid">
+    <div class="price-card reveal">
+      <h3>Beginner Plan</h3>
+      <div class="price">₹999<small>/one-time</small></div>
+      <ul>
+        <li>Basic workout access</li>
+        <li>Try all exercise stations</li>
+        <li>One orientation session</li>
+      </ul>
+      <a href="#signup" class="btn btn-outline" style="width:100%;text-align:center;">Select Plan</a>
+    </div>
+    <div class="price-card featured reveal">
+      <span class="featured-tag">Best Value</span>
+      <h3>Premium Plan</h3>
+      <div class="price">₹7999<small>/year</small></div>
+      <ul>
+        <li>Unlimited workouts & routines</li>
+        <li>Calorie & weight-loss tracking</li>
+        <li>Full coach access, 30-day onboarding</li>
+      </ul>
+      <a href="#signup" class="btn btn-primary" style="width:100%;text-align:center;">Select Plan</a>
+    </div>
+  </div>
+</section>
+
+<section class="signup" id="signup">
+  <div class="signup-wrap">
+    <div class="signup-copy reveal">
+      <h2>Ready To Get <span>V Strong?</span></h2>
+      <p>Sign up below and a coach will reach out to set your first session. Membership runs yearly at ₹7999, no hidden fees.</p>
+    </div>
+    <div class="signup-form reveal">
+      <h3>Create Your Account</h3>
+      <form id="signupForm">
+        <div class="field"><label for="username">Username</label><input id="username" type="text" required placeholder="Your name"></div>
+        <div class="field"><label for="email">Email</label><input id="email" type="email" required placeholder="you@example.com"></div>
+        <div class="field"><label for="password">Password</label><input id="password" type="password" required placeholder="Min. 6 characters" minlength="6"></div>
+        <button type="submit" class="btn btn-primary">Sign Up</button>
+        <p class="form-msg success" id="formMsg">You're in! A coach will contact you shortly.</p>
+      </form>
+      <span class="login-link">Already a member? <a href="#" id="openLoginLink">Log in</a></span>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="section-head">
+    <div class="eyebrow">Find Us</div>
+    <h2>Visit The <span>Gym Floor</span></h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-card reveal">
+      <div class="ico">📍</div>
+      <h4>Address</h4>
+      <p>137/93, 1st Floor, Madurai Citi Center,<br>Kamarajar Salai, Madurai – 09</p>
+    </div>
+    <div class="contact-card reveal">
+      <div class="ico">📷</div>
+      <h4>Instagram</h4>
+      <p>@v_strong_fitness</p>
+    </div>
+    <div class="contact-card reveal">
+      <div class="ico">💳</div>
+      <h4>Membership</h4>
+      <p>₹7999 / year<br>Limited-time yearly offer</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="logo-group">
+      <img src="c:\Users\Rubendran p\OneDrive\Pictures\Screenshots\412598924_6868058489982126_1665813864988471236_n.jpg" alt="V Strong Fitness" style="width:40px;height:40px;">
+      <span class="brand" style="font-size:1.3rem;color:var(--yellow);">V STRONG <span style="color:#fff;">FITNESS</span></span>
+    </div>
+    <div class="footer-links">
+      <a href="#programs">Programs</a>
+      <a href="#trainers">Trainers</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms & Conditions</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 V Strong Fitness, Madurai. All rights reserved.</div>
+</footer>
+
+<!-- =====================================================
+     GMS: LOGIN MODAL
+===================================================== -->
+<div class="gms-overlay gms-hidden" id="gmsLoginOverlay">
+  <div class="gms-modal">
+    <button class="gms-close" id="gmsLoginClose">✕</button>
+    <h3>Portal Login</h3>
+    <p class="gms-sub">Sign in to your Admin, Trainer or Member dashboard.</p>
+    <div class="gms-tabs" id="gmsLoginTabs">
+      <div class="gms-tab active" data-role="admin">Admin</div>
+      <div class="gms-tab" data-role="trainer">Trainer</div>
+      <div class="gms-tab" data-role="member">Member</div>
+    </div>
+    <form id="gmsLoginForm">
+      <div class="gms-field"><label>Email</label><input type="text" id="gmsLoginEmail" required placeholder="you@vstrong.com"></div>
+      <div class="gms-field"><label>Password</label><input type="password" id="gmsLoginPassword" required placeholder="Password"></div>
+      <button type="submit" class="gms-btn gms-btn-primary" style="width:100%;justify-content:center;padding:13px;">Login</button>
+      <p class="gms-error" id="gmsLoginError">Invalid email or password for this role.</p>
+    </form>
+    <div class="gms-demo-hint">
+      <b>Demo logins</b> — Admin: admin@vstrong.com / admin123<br>
+      Trainer: maries@vstrong.com / trainer123<br>
+      Member: arun@example.com / member123<br>
+      New members: use "Join Us" to sign up, then log in here as Member.
+    </div>
+  </div>
+</div>
+
+<!-- =====================================================
+     GMS: MAIN APP (Admin / Trainer / Member dashboards)
+===================================================== -->
+<div id="gmsApp" class="gms-hidden">
+  <button class="gms-menu-toggle" id="gmsMenuToggle" style="position:fixed;top:14px;left:14px;z-index:2200;">☰</button>
+  <aside class="gms-sidebar" id="gmsSidebar">
+    <div class="gms-brand">V STRONG <span style="color:#fff;">GMS</span><small id="gmsRoleLabel">Admin Panel</small></div>
+    <nav class="gms-nav" id="gmsNav"></nav>
+    <div class="gms-sidebar-foot">
+      <div class="gms-userchip">
+        <div class="gms-avatar" id="gmsAvatar">A</div>
+        <div><div class="name" id="gmsUserName">—</div><div class="role" id="gmsUserRole">—</div></div>
+      </div>
+      <button class="gms-logout" id="gmsLogoutBtn">Logout</button>
+      <button class="gms-logout" id="gmsExitBtn" style="margin-top:8px;">← Back to Website</button>
+    </div>
+  </aside>
+  <main class="gms-main" id="gmsMain"></main>
+</div>
+
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const navList = document.getElementById('navList');
+  menuToggle.addEventListener('click', () => navList.classList.toggle('open'));
+  navList.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navList.classList.remove('open')));
+
+  const header = document.querySelector('header');
+  window.addEventListener('scroll', () => {
+    header.style.boxShadow = window.scrollY > 20 ? '0 10px 30px rgba(0,0,0,0.4)' : 'none';
+  });
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => observer.observe(el));
+
+  const form = document.getElementById('signupForm');
+  const msg = document.getElementById('formMsg');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if(window.GMS){ window.GMS.registerMemberFromLandingForm(); }
+    msg.style.display = 'block';
+    form.reset();
+  });
+
+  document.getElementById('portalBtn').addEventListener('click', (e) => {
+    e.preventDefault();
+    if(window.GMS) window.GMS.openLogin();
+  });
+  document.getElementById('openLoginLink').addEventListener('click', (e) => {
+    e.preventDefault();
+    if(window.GMS) window.GMS.openLogin('member');
+  });
+</script>
+
+<script>
+/* =====================================================================
+   V STRONG FITNESS — GYM MANAGEMENT SYSTEM (GMS)
+   Single-file, localStorage-backed, role-based (Admin / Trainer / Member)
+===================================================================== */
+  const LS_KEY = 'vsf_gms_db_v1';
+  const todayISO = () => new Date().toISOString().slice(0,10);
+  const uid = (p='id') => p + '_' + Math.random().toString(36).slice(2,9);
+  const fmtMoney = n => '₹' + Number(n||0).toLocaleString('en-IN');
+  const addDays = (isoDate, days) => { const d = new Date(isoDate); d.setDate(d.getDate()+days); return d.toISOString().slice(0,10); };
+  const daysBetween = (a,b) => Math.round((new Date(b) - new Date(a)) / 86400000);
+  const escapeHtml = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  /* ---------------- SEED DATA ---------------- */
+  function seed(){
+    const join = todayISO();
+    const plans = [
+      {id:'plan_month', name:'Monthly', durationDays:30, price:999},
+      {id:'plan_quarter', name:'Quarterly', durationDays:90, price:2499},
+      {id:'plan_year', name:'Yearly', durationDays:365, price:7999},
+    ];
+    const trainers = [
+      {id:'tr_maries', name:'Maries Vadivelan', email:'maries@vstrong.com', password:'trainer123', phone:'9840000001', specialization:'Strength & Powerlifting', joinDate: addDays(join,-500)},
+      {id:'tr_abdul', name:'Abdul Rahuman', email:'abdul@vstrong.com', password:'trainer123', phone:'9840000002', specialization:'Conditioning & Mobility', joinDate: addDays(join,-400)},
+      {id:'tr_yogesh', name:'Yogesh Pandian', email:'yogesh@vstrong.com', password:'trainer123', phone:'9840000003', specialization:'General Fitness', joinDate: addDays(join,-200)},
+    ];
+    const members = [
+      {id:'mem_arun', name:'Arun Kumar', email:'arun@example.com', password:'member123', phone:'9944400001', gender:'Male', planId:'plan_year', trainerId:'tr_maries', joinDate: addDays(join,-40), expiryDate: addDays(join,325), status:'active'},
+      {id:'mem_divya', name:'Divya Shree', email:'divya@example.com', password:'member123', phone:'9944400002', gender:'Female', planId:'plan_quarter', trainerId:'tr_abdul', joinDate: addDays(join,-70), expiryDate: addDays(join,20), status:'active'},
+      {id:'mem_karthik', name:'Karthik Raja', email:'karthik@example.com', password:'member123', phone:'9944400003', gender:'Male', planId:'plan_month', trainerId:'tr_yogesh', joinDate: addDays(join,-45), expiryDate: addDays(join,-15), status:'expired'},
+    ];
+    const payments = [
+      {id:uid('pay'), memberId:'mem_arun', planId:'plan_year', amount:7999, date: addDays(join,-40), status:'paid', method:'UPI'},
+      {id:uid('pay'), memberId:'mem_divya', planId:'plan_quarter', amount:2499, date: addDays(join,-70), status:'paid', method:'Cash'},
+      {id:uid('pay'), memberId:'mem_karthik', planId:'plan_month', amount:999, date: addDays(join,-45), status:'paid', method:'Card'},
+    ];
+    const attendance = [];
+    [-3,-2,-1,0].forEach(off=>{
+      const d = addDays(join, off);
+      ['mem_arun','mem_divya'].forEach(mid=>{ attendance.push({id:uid('att'), memberId:mid, date:d}); });
+    });
+    const workoutPlans = [
+      {id:uid('wp'), memberId:'mem_arun', trainerId:'tr_maries', title:'Strength Block A', content:'Day 1: Squat 5x5, Leg Press 3x10\nDay 2: Bench 5x5, Incline DB Press 3x10\nDay 3: Deadlift 4x5, Row 3x10\nDay 4: Overhead Press 5x5, Pull-ups 3xF', updated: join},
+    ];
+    const dietPlans = [
+      {id:uid('dp'), memberId:'mem_arun', trainerId:'tr_maries', title:'Lean Bulk Plan', content:'Breakfast: 4 eggs, oats, banana\nLunch: 200g chicken, rice, salad\nSnack: Peanut butter shake\nDinner: Fish, sweet potato, veggies', updated: join},
+    ];
+    const progress = [
+      {id:uid('pg'), memberId:'mem_arun', date: addDays(join,-30), weight:78, bmi:24.1, chest:40, waist:33, arms:14},
+      {id:uid('pg'), memberId:'mem_arun', date: join, weight:80, bmi:24.7, chest:41, waist:32, arms:14.5},
+    ];
+    const sessions = [
+      {id:uid('ses'), trainerId:'tr_maries', memberId:'mem_arun', date: addDays(join,1), time:'07:00', note:'Squat technique review'},
+    ];
+    return {
+      admin: {id:'admin', name:'V Strong Admin', email:'admin@vstrong.com', password:'admin123'},
+      trainers, members, plans, payments, attendance, workoutPlans, dietPlans, progress, sessions,
+      reminders: [],
+    };
+  }
+
+  function loadDB(){
+    let raw = localStorage.getItem(LS_KEY);
+    if(!raw){ const db = seed(); localStorage.setItem(LS_KEY, JSON.stringify(db)); return db; }
+    try{ return JSON.parse(raw); }catch(e){ const db = seed(); localStorage.setItem(LS_KEY, JSON.stringify(db)); return db; }
+  }
+  function saveDB(){ localStorage.setItem(LS_KEY, JSON.stringify(DB)); }
+  let DB = loadDB();
+
+  /* recompute member statuses based on expiry each load */
+  function refreshMemberStatuses(){
+    const t = todayISO();
+    DB.members.forEach(m=>{
+      if(m.status !== 'inactive'){
+        m.status = (m.expiryDate && m.expiryDate < t) ? 'expired' : 'active';
+      }
+    });
+  }
+  refreshMemberStatuses(); saveDB();
+
+  let SESSION = null; // {role, id}
+  let currentModule = null;
+
+  /* ---------------- TOAST ---------------- */
+  function toast(text, isErr){
+    const el = document.createElement('div');
+    el.className = 'gms-toast' + (isErr?' err':'');
+    el.innerHTML = (isErr?'⚠️ ':'✅ ') + escapeHtml(text);
+    document.body.appendChild(el);
+    setTimeout(()=>{ el.style.transition='opacity .4s'; el.style.opacity='0'; setTimeout(()=>el.remove(),400); }, 2600);
+  }
+
+  /* ---------------- LOOKUPS ---------------- */
+  const getPlan = id => DB.plans.find(p=>p.id===id);
+  const getTrainer = id => DB.trainers.find(t=>t.id===id);
+  const getMember = id => DB.members.find(m=>m.id===id);
+  const planName = id => (getPlan(id)||{}).name || '—';
+  const trainerName = id => (getTrainer(id)||{}).name || 'Unassigned';
+  const memberName = id => (getMember(id)||{}).name || 'Unknown';
+
+  /* ---------------- LOGIN / AUTH ---------------- */
+  const loginOverlay = document.getElementById('gmsLoginOverlay');
+  const loginForm = document.getElementById('gmsLoginForm');
+  const loginError = document.getElementById('gmsLoginError');
+  const loginTabs = document.getElementById('gmsLoginTabs');
+  let loginRole = 'admin';
+
+  function openLogin(role){
+    loginRole = role || 'admin';
+    [...loginTabs.children].forEach(t=> t.classList.toggle('active', t.dataset.role===loginRole));
+    loginError.classList.remove('show');
+    loginForm.reset();
+    loginOverlay.classList.remove('gms-hidden');
+  }
+  function closeLogin(){ loginOverlay.classList.add('gms-hidden'); }
+
+  loginTabs.addEventListener('click', e=>{
+    const t = e.target.closest('.gms-tab'); if(!t) return;
+    loginRole = t.dataset.role;
+    [...loginTabs.children].forEach(x=>x.classList.toggle('active', x===t));
+  });
+  document.getElementById('gmsLoginClose').addEventListener('click', closeLogin);
+  loginOverlay.addEventListener('click', e=>{ if(e.target===loginOverlay) closeLogin(); });
+
+  loginForm.addEventListener('submit', e=>{
+    e.preventDefault();
+    const email = document.getElementById('gmsLoginEmail').value.trim().toLowerCase();
+    const pass = document.getElementById('gmsLoginPassword').value;
+    let user = null;
+    if(loginRole==='admin'){
+      if(DB.admin.email.toLowerCase()===email && DB.admin.password===pass) user = DB.admin;
+    } else if(loginRole==='trainer'){
+      user = DB.trainers.find(t=>t.email.toLowerCase()===email && t.password===pass);
+    } else {
+      user = DB.members.find(m=>m.email.toLowerCase()===email && m.password===pass);
+    }
+    if(!user){ loginError.classList.add('show'); return; }
+    SESSION = { role: loginRole, id: user.id };
+    closeLogin();
+    launchApp();
+  });
+
+  function registerMemberFromLandingForm(){
+    const name = document.getElementById('username').value.trim();
+    const email = document.getElementById('email').value.trim().toLowerCase();
+    const password = document.getElementById('password').value;
+    if(!name || !email || !password) return;
+    if(DB.members.some(m=>m.email.toLowerCase()===email)){ toast('An account with that email already exists — please log in.', true); return; }
+    const join = todayISO();
+    const m = {
+      id: uid('mem'), name, email, password, phone:'', gender:'',
+      planId:'plan_year', trainerId:'', joinDate: join, expiryDate: addDays(join,365), status:'active'
+    };
+    DB.members.push(m);
+    DB.payments.push({id:uid('pay'), memberId:m.id, planId:'plan_year', amount: getPlan('plan_year').price, date: join, status:'pending', method:'—'});
+    saveDB();
+    toast('Account created! You can log in from Portal Login → Member.');
+  }
+
+  /* ---------------- APP LAUNCH / SIDEBAR / ROUTER ---------------- */
+  const gmsApp = document.getElementById('gmsApp');
+  const gmsMain = document.getElementById('gmsMain');
+  const gmsNav = document.getElementById('gmsNav');
+  const gmsSidebar = document.getElementById('gmsSidebar');
+
+  const NAV_MAP = {
+    admin: [
+      {id:'dashboard', label:'Dashboard', ic:'📊'},
+      {id:'members', label:'Members', ic:'🧍'},
+      {id:'trainers', label:'Trainers', ic:'🏋️'},
+      {id:'plans', label:'Membership Plans', ic:'🗂️'},
+      {id:'billing', label:'Billing & Payments', ic:'💳'},
+      {id:'attendance', label:'Attendance', ic:'📅'},
+      {id:'workouts', label:'Workout Plans', ic:'💪'},
+      {id:'diets', label:'Diet Plans', ic:'🥗'},
+      {id:'progress', label:'Progress Tracking', ic:'📈'},
+      {id:'reports', label:'Reports & Analytics', ic:'📑'},
+      {id:'reminders', label:'Renewal Reminders', ic:'🔔'},
+    ],
+    trainer: [
+      {id:'t_dashboard', label:'My Members', ic:'🧍'},
+      {id:'t_workouts', label:'Workout Plans', ic:'💪'},
+      {id:'t_diets', label:'Diet Plans', ic:'🥗'},
+      {id:'t_progress', label:'Progress Tracking', ic:'📈'},
+      {id:'t_schedule', label:'Session Schedule', ic:'🗓️'},
+    ],
+    member: [
+      {id:'m_dashboard', label:'My Membership', ic:'🪪'},
+      {id:'m_workout', label:'My Workout Plan', ic:'💪'},
+      {id:'m_diet', label:'My Diet Plan', ic:'🥗'},
+      {id:'m_attendance', label:'Attendance History', ic:'📅'},
+      {id:'m_payments', label:'Payment History', ic:'🧾'},
+      {id:'m_profile', label:'My Profile', ic:'⚙️'},
+    ]
+  };
+
+  function currentUser(){
+    if(!SESSION) return null;
+    if(SESSION.role==='admin') return DB.admin;
+    if(SESSION.role==='trainer') return getTrainer(SESSION.id);
+    return getMember(SESSION.id);
+  }
+
+  function launchApp(){
+    refreshMemberStatuses(); saveDB();
+    document.body.style.overflow='hidden';
+    gmsApp.classList.remove('gms-hidden');
+    const u = currentUser();
+    document.getElementById('gmsUserName').textContent = u.name;
+    document.getElementById('gmsUserRole').textContent = SESSION.role;
+    document.getElementById('gmsAvatar').textContent = u.name.charAt(0).toUpperCase();
+    document.getElementById('gmsRoleLabel').textContent = SESSION.role==='admin' ? 'Admin Panel' : SESSION.role==='trainer' ? 'Trainer Panel' : 'Member Portal';
+    renderNav();
+    const first = NAV_MAP[SESSION.role][0].id;
+    goTo(first);
+  }
+
+  function renderNav(){
+    gmsNav.innerHTML = NAV_MAP[SESSION.role].map(it=>
+      `<div class="gms-nav-item" data-mod="${it.id}"><span class="ic">${it.ic}</span>${it.label}</div>`
+    ).join('');
+    [...gmsNav.children].forEach(el=> el.addEventListener('click', ()=>{ goTo(el.dataset.mod); gmsSidebar.classList.remove('open'); }));
+  }
+
+  function goTo(modId){
+    currentModule = modId;
+    [...gmsNav.children].forEach(el=> el.classList.toggle('active', el.dataset.mod===modId));
+    const renderer = MODULE_RENDERERS[modId];
+    gmsMain.innerHTML = '';
+    if(renderer) renderer(gmsMain);
+  }
+
+  document.getElementById('gmsLogoutBtn').addEventListener('click', ()=>{
+    SESSION = null; currentModule = null;
+    gmsApp.classList.add('gms-hidden');
+    document.body.style.overflow='';
+  });
+  document.getElementById('gmsExitBtn').addEventListener('click', ()=>{
+    gmsApp.classList.add('gms-hidden');
+    document.body.style.overflow='';
+  });
+  document.getElementById('gmsMenuToggle').addEventListener('click', ()=> gmsSidebar.classList.toggle('open'));
+
+  const MODULE_RENDERERS = {}; // filled by later script blocks
+
+  /* ---------------- GENERIC UI HELPERS ---------------- */
+  function statCard(k,v,sub){ return `<div class="gms-stat"><div class="k">${escapeHtml(k)}</div><div class="v">${v}${sub?` <small>${escapeHtml(sub)}</small>`:''}</div></div>`; }
+
+  function card(title, bodyHtml, headExtra){
+    return `<div class="gms-card"><div class="gms-card-head"><h3>${escapeHtml(title)}</h3>${headExtra||''}</div>${bodyHtml}</div>`;
+  }
+
+  function tableHtml(headers, rows){
+    if(!rows.length) return `<div class="gms-empty">No records yet.</div>`;
+    return `<div class="gms-table-wrap"><table class="gms-table"><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  }
+
+  function badge(text, kind){ return `<span class="gms-badge ${kind}">${escapeHtml(text)}</span>`; }
+
+  function statusBadge(status){
+    if(status==='active') return badge('Active','ok');
+    if(status==='expired') return badge('Expired','bad');
+    if(status==='paid') return badge('Paid','ok');
+    if(status==='pending') return badge('Pending','warn');
+    return badge(status||'—','muted');
+  }
+
+  /* generic modal for add/edit forms. fields: [{key,label,type,options,required,value}] */
+  function openFormModal({title, sub, fields, onSubmit, wide}){
+    const overlay = document.createElement('div');
+    overlay.className = 'gms-overlay';
+    overlay.innerHTML = `<div class="gms-modal ${wide?'gms-wide':''}">
+      <button class="gms-close">✕</button>
+      <h3>${escapeHtml(title)}</h3>
+      ${sub?`<p class="gms-sub">${escapeHtml(sub)}</p>`:''}
+      <form id="gmsFormModalForm"></form>
+    </div>`;
+    document.body.appendChild(overlay);
+    const formEl = overlay.querySelector('#gmsFormModalForm');
+    formEl.innerHTML = fields.map(f=>{
+      if(f.type==='select'){
+        return `<div class="gms-field"><label>${escapeHtml(f.label)}</label><select name="${f.key}" ${f.required?'required':''}>
+          ${f.options.map(o=>`<option value="${escapeHtml(o.value)}" ${String(o.value)===String(f.value)?'selected':''}>${escapeHtml(o.label)}</option>`).join('')}
+        </select></div>`;
+      }
+      if(f.type==='textarea'){
+        return `<div class="gms-field"><label>${escapeHtml(f.label)}</label><textarea name="${f.key}" ${f.required?'required':''}>${escapeHtml(f.value||'')}</textarea></div>`;
+      }
+      return `<div class="gms-field"><label>${escapeHtml(f.label)}</label><input type="${f.type||'text'}" name="${f.key}" value="${escapeHtml(f.value==null?'':f.value)}" ${f.required?'required':''} ${f.step?`step="${f.step}"`:''}></div>`;
+    }).join('') + `<div style="display:flex;gap:10px;margin-top:22px;">
+        <button type="submit" class="gms-btn gms-btn-primary" style="flex:1;justify-content:center;">Save</button>
+        <button type="button" class="gms-btn gms-btn-outline" id="gmsFormCancel">Cancel</button>
+      </div>`;
+    const close = ()=> overlay.remove();
+    overlay.querySelector('.gms-close').addEventListener('click', close);
+    overlay.querySelector('#gmsFormCancel').addEventListener('click', close);
+    overlay.addEventListener('click', e=>{ if(e.target===overlay) close(); });
+    formEl.addEventListener('submit', e=>{
+      e.preventDefault();
+      const data = {};
+      fields.forEach(f=> data[f.key] = formEl.elements[f.key].value);
+      onSubmit(data);
+      close();
+    });
+  }
+
+  function confirmAction(msg, cb){
+    const overlay = document.createElement('div');
+    overlay.className = 'gms-overlay';
+    overlay.innerHTML = `<div class="gms-modal" style="max-width:380px;text-align:center;">
+      <p style="color:#fff;font-size:.95rem;margin-bottom:22px;">${escapeHtml(msg)}</p>
+      <div style="display:flex;gap:10px;">
+        <button class="gms-btn gms-btn-danger" id="gmsConfirmYes" style="flex:1;justify-content:center;">Yes, Confirm</button>
+        <button class="gms-btn gms-btn-outline" id="gmsConfirmNo" style="flex:1;justify-content:center;">Cancel</button>
+      </div>
+    </div>`;
+    document.body.appendChild(overlay);
+    overlay.querySelector('#gmsConfirmNo').addEventListener('click', ()=> overlay.remove());
+    overlay.querySelector('#gmsConfirmYes').addEventListener('click', ()=>{ overlay.remove(); cb(); });
+  }
+
+  window.GMS = { openLogin, registerMemberFromLandingForm };
+</script>
+
+<script>
+/* =====================================================================
+   ADMIN MODULES
+===================================================================== */
+
+MODULE_RENDERERS.dashboard = function(root){
+  const totalMembers = DB.members.length;
+  const activeMembers = DB.members.filter(m=>m.status==='active').length;
+  const revenue = DB.payments.filter(p=>p.status==='paid').reduce((s,p)=>s+Number(p.amount),0);
+  const pendingRevenue = DB.payments.filter(p=>p.status==='pending').reduce((s,p)=>s+Number(p.amount),0);
+  const expiringSoon = DB.members.filter(m=> m.status==='active' && daysBetween(todayISO(), m.expiryDate) <= 7).length;
+  const todayAtt = DB.attendance.filter(a=>a.date===todayISO()).length;
+
+  const recentMembers = [...DB.members].sort((a,b)=> b.joinDate.localeCompare(a.joinDate)).slice(0,5);
+  const recentPayments = [...DB.payments].sort((a,b)=> b.date.localeCompare(a.date)).slice(0,5);
+
+  root.innerHTML = `
+    <div class="gms-topbar"><div><h2>Admin Dashboard</h2><div class="gms-sub">Overview of V Strong Fitness — ${new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}</div></div></div>
+    <div class="gms-stats">
+      ${statCard('Total Members', totalMembers)}
+      ${statCard('Active Members', activeMembers)}
+      ${statCard('Total Revenue', fmtMoney(revenue))}
+      ${statCard('Pending Payments', fmtMoney(pendingRevenue))}
+      ${statCard('Expiring ≤ 7 Days', expiringSoon)}
+      ${statCard("Today's Attendance", todayAtt)}
+    </div>
+    <div class="gms-grid2">
+      ${card('Recent Members', tableHtml(['Name','Plan','Joined','Status'], recentMembers.map(m=>[
+        escapeHtml(m.name), escapeHtml(planName(m.planId)), m.joinDate, statusBadge(m.status)
+      ])))}
+      ${card('Recent Payments', tableHtml(['Member','Amount','Date','Status'], recentPayments.map(p=>[
+        escapeHtml(memberName(p.memberId)), fmtMoney(p.amount), p.date, statusBadge(p.status)
+      ])))}
+    </div>
+  `;
+};
+
+/* ---------- MEMBERS ---------- */
+MODULE_RENDERERS.members = function(root){
+  renderMembersList(root);
+};
+function renderMembersList(root, filter){
+  filter = filter || 'all';
+  let list = DB.members;
+  if(filter==='active') list = list.filter(m=>m.status==='active');
+  if(filter==='expired') list = list.filter(m=>m.status==='expired');
+
+  root.innerHTML = `
+    <div class="gms-topbar">
+      <div><h2>Members</h2><div class="gms-sub">${DB.members.length} total members</div></div>
+      <button class="gms-btn gms-btn-primary" id="addMemberBtn">+ Add Member</button>
+    </div>
+    <div class="gms-tabbar" id="memberFilterTabs">
+      <div data-f="all" class="${filter==='all'?'active':''}">All</div>
+      <div data-f="active" class="${filter==='active'?'active':''}">Active</div>
+      <div data-f="expired" class="${filter==='expired'?'active':''}">Expired</div>
+    </div>
+    <div class="gms-card">
+      ${tableHtml(['Name','Email','Phone','Plan','Trainer','Expiry','Status','Actions'], list.map(m=>[
+        escapeHtml(m.name), escapeHtml(m.email), escapeHtml(m.phone||'—'), escapeHtml(planName(m.planId)),
+        escapeHtml(trainerName(m.trainerId)), m.expiryDate||'—', statusBadge(m.status),
+        `<div class="gms-actions">
+          <button class="gms-btn gms-btn-outline gms-btn-sm" data-edit="${m.id}">Edit</button>
+          <button class="gms-btn gms-btn-danger gms-btn-sm" data-del="${m.id}">Delete</button>
+        </div>`
+      ]))}
+    </div>
+  `;
+  root.querySelector('#memberFilterTabs').addEventListener('click', e=>{
+    const t = e.target.closest('div[data-f]'); if(!t) return;
+    renderMembersList(root, t.dataset.f);
+  });
+  root.querySelector('#addMemberBtn').addEventListener('click', ()=> openMemberForm());
+  root.querySelectorAll('[data-edit]').forEach(b=> b.addEventListener('click', ()=> openMemberForm(b.dataset.edit)));
+  root.querySelectorAll('[data-del]').forEach(b=> b.addEventListener('click', ()=>{
+    confirmAction('Delete this member? This cannot be undone.', ()=>{
+      DB.members = DB.members.filter(m=>m.id!==b.dataset.del);
+      saveDB(); toast('Member deleted.'); goTo('members');
+    });
+  }));
+}
+function openMemberForm(memberId){
+  const m = memberId ? getMember(memberId) : null;
+  openFormModal({
+    title: m ? 'Edit Member' : 'Add Member',
+    wide: true,
+    fields: [
+      {key:'name', label:'Full Name', required:true, value:m&&m.name},
+      {key:'email', label:'Email', type:'email', required:true, value:m&&m.email},
+      {key:'phone', label:'Phone', value:m&&m.phone},
+      {key:'gender', label:'Gender', type:'select', options:[{value:'Male',label:'Male'},{value:'Female',label:'Female'},{value:'Other',label:'Other'}], value:m&&m.gender},
+      {key:'planId', label:'Membership Plan', type:'select', options:DB.plans.map(p=>({value:p.id,label:`${p.name} — ${fmtMoney(p.price)}`})), value:m&&m.planId},
+      {key:'trainerId', label:'Assigned Trainer', type:'select', options:[{value:'',label:'Unassigned'}].concat(DB.trainers.map(t=>({value:t.id,label:t.name}))), value:m&&m.trainerId},
+      {key:'joinDate', label:'Join Date', type:'date', required:true, value: m?m.joinDate:todayISO()},
+      {key:'password', label:'Login Password', value: m?m.password:'member123'},
+    ],
+    onSubmit(data){
+      const plan = getPlan(data.planId);
+      const expiryDate = addDays(data.joinDate, plan.durationDays);
+      if(m){
+        Object.assign(m, data, {expiryDate});
+        toast('Member updated.');
+      } else {
+        if(DB.members.some(x=>x.email.toLowerCase()===data.email.toLowerCase())){ toast('Email already in use.', true); return; }
+        const nm = {id:uid('mem'), ...data, expiryDate, status:'active'};
+        DB.members.push(nm);
+        DB.payments.push({id:uid('pay'), memberId:nm.id, planId:data.planId, amount:plan.price, date:data.joinDate, status:'paid', method:'Cash'});
+        toast('Member added.');
+      }
+      saveDB(); goTo('members');
+    }
+  });
+}
+
+/* ---------- TRAINERS ---------- */
+MODULE_RENDERERS.trainers = function(root){
+  root.innerHTML = `
+    <div class="gms-topbar">
+      <div><h2>Trainers</h2><div class="gms-sub">${DB.trainers.length} trainers on staff</div></div>
+      <button class="gms-btn gms-btn-primary" id="addTrainerBtn">+ Add Trainer</button>
+    </div>
+    <div class="gms-card">
+      ${tableHtml(['Name','Email','Phone','Specialization','Assigned Members','Actions'], DB.trainers.map(t=>[
+        escapeHtml(t.name), escapeHtml(t.email), escapeHtml(t.phone||'—'), escapeHtml(t.specialization||'—'),
+        DB.members.filter(m=>m.trainerId===t.id).length,
+        `<div class="gms-actions">
+          <button class="gms-btn gms-btn-outline gms-btn-sm" data-edit="${t.id}">Edit</button>
+          <button class="gms-btn gms-btn-danger gms-btn-sm" data-del="${t.id}">Delete</button>
+        </div>`
+      ]))}
+    </div>
+  `;
+  root.querySelector('#addTrainerBtn').addEventListener('click', ()=> openTrainerForm());
+  root.querySelectorAll('[data-edit]').forEach(b=> b.addEventListener('click', ()=> openTrainerForm(b.dataset.edit)));
+  root.querySelectorAll('[data-del]').forEach(b=> b.addEventListener('click', ()=>{
+    confirmAction('Delete this trainer? Assigned members will become unassigned.', ()=>{
+      DB.trainers = DB.trainers.filter(t=>t.id!==b.dataset.del);
+      DB.members.forEach(m=>{ if(m.trainerId===b.dataset.del) m.trainerId=''; });
+      saveDB(); toast('Trainer deleted.'); goTo('trainers');
+    });
+  }));
+};
+function openTrainerForm(trainerId){
+  const t = trainerId ? getTrainer(trainerId) : null;
+  openFormModal({
+    title: t ? 'Edit Trainer' : 'Add Trainer',
+    fields: [
+      {key:'name', label:'Full Name', required:true, value:t&&t.name},
+      {key:'email', label:'Email', type:'email', required:true, value:t&&t.email},
+      {key:'phone', label:'Phone', value:t&&t.phone},
+      {key:'specialization', label:'Specialization', value:t&&t.specialization},
+      {key:'password', label:'Login Password', required:true, value: t?t.password:'trainer123'},
+    ],
+    onSubmit(data){
+      if(t){ Object.assign(t, data); toast('Trainer updated.'); }
+      else {
+        if(DB.trainers.some(x=>x.email.toLowerCase()===data.email.toLowerCase())){ toast('Email already in use.', true); return; }
+        DB.trainers.push({id:uid('tr'), ...data, joinDate:todayISO()});
+        toast('Trainer added.');
+      }
+      saveDB(); goTo('trainers');
+    }
+  });
+}
+
+/* ---------- PLANS ---------- */
+MODULE_RENDERERS.plans = function(root){
+  root.innerHTML = `
+    <div class="gms-topbar">
+      <div><h2>Membership Plans</h2><div class="gms-sub">Manage pricing tiers</div></div>
+      <button class="gms-btn gms-btn-primary" id="addPlanBtn">+ Add Plan</button>
+    </div>
+    <div class="gms-card">
+      ${tableHtml(['Plan','Duration','Price','Active Subscribers','Actions'], DB.plans.map(p=>[
+        escapeHtml(p.name), p.durationDays+' days', fmtMoney(p.price),
+        DB.members.filter(m=>m.planId===p.id && m.status==='active').length,
+        `<div class="gms-actions">
+          <button class="gms-btn gms-btn-outline gms-btn-sm" data-edit="${p.id}">Edit</button>
+          <button class="gms-btn gms-btn-danger gms-btn-sm" data-del="${p.id}">Delete</button>
+        </div>`
+      ]))}
+    </div>
+  `;
+  root.querySelector('#addPlanBtn').addEventListener('click', ()=> openPlanForm());
+  root.querySelectorAll('[data-edit]').forEach(b=> b.addEventListener('click', ()=> openPlanForm(b.dataset.edit)));
+  root.querySelectorAll('[data-del]').forEach(b=> b.addEventListener('click', ()=>{
+    confirmAction('Delete this plan?', ()=>{
+      DB.plans = DB.plans.filter(p=>p.id!==b.dataset.del);
+      saveDB(); toast('Plan deleted.'); goTo('plans');
+    });
+  }));
+};
+function openPlanForm(planId){
+  const p = planId ? getPlan(planId) : null;
+  openFormModal({
+    title: p ? 'Edit Plan' : 'Add Plan',
+    fields: [
+      {key:'name', label:'Plan Name', required:true, value:p&&p.name},
+      {key:'durationDays', label:'Duration (days)', type:'number', required:true, value:p&&p.durationDays},
+      {key:'price', label:'Price (₹)', type:'number', required:true, value:p&&p.price},
+    ],
+    onSubmit(data){
+      data.durationDays = Number(data.durationDays); data.price = Number(data.price);
+      if(p){ Object.assign(p, data); toast('Plan updated.'); }
+      else { DB.plans.push({id:uid('plan'), ...data}); toast('Plan added.'); }
+      saveDB(); goTo('plans');
+    }
+  });
+}
+
+/* ---------- BILLING ---------- */
+MODULE_RENDERERS.billing = function(root){
+  const rows = [...DB.payments].sort((a,b)=> b.date.localeCompare(a.date));
+  root.innerHTML = `
+    <div class="gms-topbar">
+      <div><h2>Billing & Payments</h2><div class="gms-sub">Generate invoices and track payment status</div></div>
+      <button class="gms-btn gms-btn-primary" id="addInvoiceBtn">+ Generate Invoice</button>
+    </div>
+    <div class="gms-card">
+      ${tableHtml(['Member','Plan','Amount','Date','Method','Status','Actions'], rows.map(p=>[
+        escapeHtml(memberName(p.memberId)), escapeHtml(planName(p.planId)), fmtMoney(p.amount), p.date, escapeHtml(p.method||'—'), statusBadge(p.status),
+        `<div class="gms-actions">
+          ${p.status==='pending' ? `<button class="gms-btn gms-btn-outline gms-btn-sm" data-markpaid="${p.id}">Mark Paid</button>` : ''}
+          <button class="gms-btn gms-btn-outline gms-btn-sm" data-receipt="${p.id}">Receipt</button>
+          <button class="gms-btn gms-btn-danger gms-btn-sm" data-del="${p.id}">Delete</button>
+        </div>`
+      ]))}
+    </div>
+  `;
+  root.querySelector('#addInvoiceBtn').addEventListener('click', ()=> openInvoiceForm());
+  root.querySelectorAll('[data-markpaid]').forEach(b=> b.addEventListener('click', ()=>{
+    const p = DB.payments.find(x=>x.id===b.dataset.markpaid); p.status='paid'; saveDB(); toast('Marked as paid.'); goTo('billing');
+  }));
+  root.querySelectorAll('[data-receipt]').forEach(b=> b.addEventListener('click', ()=> showReceipt(b.dataset.receipt)));
+  root.querySelectorAll('[data-del]').forEach(b=> b.addEventListener('click', ()=>{
+    confirmAction('Delete this payment record?', ()=>{
+      DB.payments = DB.payments.filter(p=>p.id!==b.dataset.del);
+      saveDB(); toast('Payment deleted.'); goTo('billing');
+    });
+  }));
+};
+function openInvoiceForm(){
+  if(!DB.members.length){ toast('Add a member first.', true); return; }
+  openFormModal({
+    title:'Generate Invoice',
+    fields:[
+      {key:'memberId', label:'Member', type:'select', options:DB.members.map(m=>({value:m.id,label:m.name})), required:true},
+      {key:'planId', label:'Plan', type:'select', options:DB.plans.map(p=>({value:p.id,label:`${p.name} — ${fmtMoney(p.price)}`})), required:true},
+      {key:'amount', label:'Amount (₹)', type:'number', required:true, value:''},
+      {key:'method', label:'Payment Method', type:'select', options:[{value:'Cash',label:'Cash'},{value:'UPI',label:'UPI'},{value:'Card',label:'Card'}]},
+      {key:'status', label:'Status', type:'select', options:[{value:'paid',label:'Paid'},{value:'pending',label:'Pending'}]},
+      {key:'date', label:'Date', type:'date', required:true, value:todayISO()},
+    ],
+    onSubmit(data){
+      data.amount = Number(data.amount) || getPlan(data.planId).price;
+      DB.payments.push({id:uid('pay'), ...data});
+      saveDB(); toast('Invoice generated.'); goTo('billing');
+    }
+  });
+}
+function showReceipt(paymentId){
+  const p = DB.payments.find(x=>x.id===paymentId);
+  const m = getMember(p.memberId);
+  const overlay = document.createElement('div');
+  overlay.className = 'gms-overlay';
+  overlay.innerHTML = `<div class="gms-modal" style="max-width:460px;">
+    <button class="gms-close">✕</button>
+    <div class="gms-receipt" id="printableReceipt">
+      <h4>V STRONG <span class="yl">FITNESS</span></h4>
+      <div style="font-size:.78rem;color:#666;margin-top:2px;">Madurai Citi Center, Kamarajar Salai, Madurai – 09</div>
+      <table>
+        <tr><td>Receipt No.</td><td style="text-align:right;">${p.id.toUpperCase()}</td></tr>
+        <tr><td>Member</td><td style="text-align:right;">${escapeHtml(m?m.name:'—')}</td></tr>
+        <tr><td>Plan</td><td style="text-align:right;">${escapeHtml(planName(p.planId))}</td></tr>
+        <tr><td>Date</td><td style="text-align:right;">${p.date}</td></tr>
+        <tr><td>Method</td><td style="text-align:right;">${escapeHtml(p.method||'—')}</td></tr>
+        <tr><td>Status</td><td style="text-align:right;">${p.status.toUpperCase()}</td></tr>
+        <tr class="total"><td>Total</td><td style="text-align:right;">${fmtMoney(p.amount)}</td></tr>
+      </table>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:20px;">
+      <button class="gms-btn gms-btn-primary" id="printReceiptBtn" style="flex:1;justify-content:center;">Print / Download</button>
+    </div>
+  </div>`;
+  document.body.appendChild(overlay);
+  overlay.querySelector('.gms-close').addEventListener('click', ()=> overlay.remove());
+  overlay.addEventListener('click', e=>{ if(e.target===overlay) overlay.remove(); });
+  overlay.querySelector('#printReceiptBtn').addEventListener('click', ()=> window.print());
+}
+
+/* ---------- ATTENDANCE ---------- */
+MODULE_RENDERERS.attendance = function(root){
+  const date = root.dataset.attDate || todayISO();
+  renderAttendance(root, date);
+};
+function renderAttendance(root, date){
+  const presentIds = new Set(DB.attendance.filter(a=>a.date===date).map(a=>a.memberId));
+  root.innerHTML = `
+    <div class="gms-topbar">
+      <div><h2>Attendance</h2><div class="gms-sub">Mark daily attendance per member</div></div>
+      <input type="date" id="attDatePicker" value="${date}" style="padding:10px 14px;border-radius:8px;background:#101010;border:1px solid rgba(255,255,255,0.1);color:#fff;">
+    </div>
+    <div class="gms-card">
+      ${tableHtml(['Member','Plan','Present Today'], DB.members.map(m=>[
+        escapeHtml(m.name), escapeHtml(planName(m.planId)),
+        `<label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;">
+          <input type="checkbox" data-att="${m.id}" ${presentIds.has(m.id)?'checked':''}> Present</label>`
+      ]))}
+    </div>
+  `;
+  root.querySelector('#attDatePicker').addEventListener('change', e=>{
+    root.dataset.attDate = e.target.value;
+    renderAttendance(root, e.target.value);
+  });
+  root.querySelectorAll('[data-att]').forEach(cb=> cb.addEventListener('change', ()=>{
+    const mid = cb.dataset.att;
+    const existing = DB.attendance.find(a=>a.memberId===mid && a.date===date);
+    if(cb.checked && !existing) DB.attendance.push({id:uid('att'), memberId:mid, date});
+    if(!cb.checked && existing) DB.attendance = DB.attendance.filter(a=>a!==existing);
+    saveDB();
+  }));
+}
+
+/* ---------- WORKOUT PLANS (admin view, all members) ---------- */
+MODULE_RENDERERS.workouts = function(root){
+  root.innerHTML = `
+    <div class="gms-topbar"><div><h2>Workout Plans</h2><div class="gms-sub">Assigned plans across all members</div></div>
+    <button class="gms-btn gms-btn-primary" id="addWpBtn">+ Assign Plan</button></div>
+    <div class="gms-card">
+      ${tableHtml(['Member','Title','Trainer','Updated','Actions'], DB.workoutPlans.map(w=>[
+        escapeHtml(memberName(w.memberId)), escapeHtml(w.title), escapeHtml(trainerName(w.trainerId)), w.updated,
+        `<div class="gms-actions"><button class="gms-btn gms-btn-outline gms-btn-sm" data-view="${w.id}">View</button>
+        <button class="gms-btn gms-btn-danger gms-btn-sm" data-del="${w.id}">Delete</button></div>`
+      ]))}
+    </div>
+  `;
+  root.querySelector('#addWpBtn').addEventListener('click', ()=> openWorkoutForm(null, DB.trainers[0]&&DB.trainers[0].id));
+  root.querySelectorAll('[data-view]').forEach(b=> b.addEventListener('click', ()=> viewPlanDoc(DB.workoutPlans.find(w=>w.id===b.dataset.view), 'Workout Plan')));
+  root.querySelectorAll('[data-del]').forEach(b=> b.addEventListener('click', ()=>{
+    confirmAction('Delete this workout plan?', ()=>{ DB.workoutPlans = DB.workoutPlans.filter(w=>w.id!==b.dataset.del); saveDB(); toast('Deleted.'); goTo('workouts'); });
+  }));
+};
+function openWorkoutForm(existing, trainerId){
+  openFormModal({
+    title: existing ? 'Edit Workout Plan' : 'Assign Workout Plan', wide:true,
+    fields:[
+      {key:'memberId', label:'Member', type:'select', options:DB.members.map(m=>({value:m.id,label:m.name})), value:existing&&existing.memberId, required:true},
+      {key:'title', label:'Title', required:true, value:existing&&existing.title},
+      {key:'content', label:'Plan Details', type:'textarea', required:true, value:existing&&existing.content},
+    ],
+    onSubmit(data){
+      if(existing){ Object.assign(existing, data, {updated:todayISO()}); toast('Workout plan updated.'); }
+      else { DB.workoutPlans.push({id:uid('wp'), trainerId: trainerId||'', ...data, updated:todayISO()}); toast('Workout plan assigned.'); }
+      saveDB(); goTo(currentModule);
+    }
+  });
+}
+function viewPlanDoc(doc, label){
+  const overlay = document.createElement('div');
+  overlay.className = 'gms-overlay';
+  overlay.innerHTML = `<div class="gms-modal gms-wide">
+    <button class="gms-close">✕</button>
+    <h3>${escapeHtml(doc.title)}</h3>
+    <p class="gms-sub">${label} — ${escapeHtml(memberName(doc.memberId))} · Updated ${doc.updated}</p>
+    <div class="gms-plan-body">${escapeHtml(doc.content)}</div>
+  </div>`;
+  document.body.appendChild(overlay);
+  overlay.querySelector('.gms-close').addEventListener('click', ()=> overlay.remove());
+  overlay.addEventListener('click', e=>{ if(e.target===overlay) overlay.remove(); });
+}
+
+/* ---------- DIET PLANS (admin view) ---------- */
+MODULE_RENDERERS.diets = function(root){
+  root.innerHTML = `
+    <div class="gms-topbar"><div><h2>Diet Plans</h2><div class="gms-sub">Assigned nutrition plans across all members</div></div>
+    <button class="gms-btn gms-btn-primary" id="addDpBtn">+ Assign Plan</button></div>
+    <div class="gms-card">
+      ${tableHtml(['Member','Title','Trainer','Updated','Actions'], DB.dietPlans.map(w=>[
+        escapeHtml(memberName(w.memberId)), escapeHtml(w.title), escapeHtml(trainerName(w.trainerId)), w.updated,
+        `<div class="gms-actions"><button class="gms-btn gms-btn-outline gms-btn-sm" data-view="${w.id}">View</button>
+        <button class="gms-btn gms-btn-danger gms-btn-sm" data-del="${w.id}">Delete</button></div>`
+      ]))}
+    </div>
+  `;
+  root.querySelector('#addDpBtn').addEventListener('click', ()=> openDietForm(null, DB.trainers[0]&&DB.trainers[0].id));
+  root.querySelectorAll('[data-view]').forEach(b=> b.addEventListener('click', ()=> viewPlanDoc(DB.dietPlans.find(w=>w.id===b.dataset.view), 'Diet Plan')));
+  root.querySelectorAll('[data-del]').forEach(b=> b.addEventListener('click', ()=>{
+    confirmAction('Delete this diet plan?', ()=>{ DB.dietPlans = DB.dietPlans.filter(w=>w.id!==b.dataset.del); saveDB(); toast('Deleted.'); goTo('diets'); });
+  }));
+};
+function openDietForm(existing, trainerId){
+  openFormModal({
+    title: existing ? 'Edit Diet Plan' : 'Assign Diet Plan', wide:true,
+    fields:[
+      {key:'memberId', label:'Member', type:'select', options:DB.members.map(m=>({value:m.id,label:m.name})), value:existing&&existing.memberId, required:true},
+      {key:'title', label:'Title', required:true, value:existing&&existing.title},
+      {key:'content', label:'Meal Details', type:'textarea', required:true, value:existing&&existing.content},
+    ],
+    onSubmit(data){
+      if(existing){ Object.assign(existing, data, {updated:todayISO()}); toast('Diet plan updated.'); }
+      else { DB.dietPlans.push({id:uid('dp'), trainerId: trainerId||'', ...data, updated:todayISO()}); toast('Diet plan assigned.'); }
+      saveDB(); goTo(currentModule);
+    }
+  });
+}
+
+/* ---------- PROGRESS TRACKING (admin, all members) ---------- */
+MODULE_RENDERERS.progress = function(root){
+  root.innerHTML = `
+    <div class="gms-topbar"><div><h2>Progress Tracking</h2><div class="gms-sub">Weight, BMI & body measurements</div></div>
+    <button class="gms-btn gms-btn-primary" id="addPgBtn">+ Log Entry</button></div>
+    <div class="gms-card">
+      ${tableHtml(['Member','Date','Weight (kg)','BMI','Chest','Waist','Arms'], [...DB.progress].sort((a,b)=>b.date.localeCompare(a.date)).map(p=>[
+        escapeHtml(memberName(p.memberId)), p.date, p.weight, p.bmi, p.chest||'—', p.waist||'—', p.arms||'—'
+      ]))}
+    </div>
+  `;
+  root.querySelector('#addPgBtn').addEventListener('click', ()=> openProgressForm());
+};
+function openProgressForm(memberId){
+  openFormModal({
+    title:'Log Progress Entry',
+    fields:[
+      {key:'memberId', label:'Member', type:'select', options:DB.members.map(m=>({value:m.id,label:m.name})), value:memberId, required:true},
+      {key:'date', label:'Date', type:'date', required:true, value:todayISO()},
+      {key:'weight', label:'Weight (kg)', type:'number', step:'0.1', required:true},
+      {key:'bmi', label:'BMI', type:'number', step:'0.1', required:true},
+      {key:'chest', label:'Chest (in)', type:'number', step:'0.1'},
+      {key:'waist', label:'Waist (in)', type:'number', step:'0.1'},
+      {key:'arms', label:'Arms (in)', type:'number', step:'0.1'},
+    ],
+    onSubmit(data){
+      DB.progress.push({id:uid('pg'), ...data});
+      saveDB(); toast('Progress logged.'); goTo(currentModule);
+    }
+  });
+}
+
+/* ---------- REPORTS & ANALYTICS ---------- */
+MODULE_RENDERERS.reports = function(root){
+  renderReports(root, 'attendance');
+};
+function renderReports(root, tab){
+  root.innerHTML = `
+    <div class="gms-topbar"><div><h2>Reports & Analytics</h2><div class="gms-sub">Generated from live gym data</div></div></div>
+    <div class="gms-tabbar" id="reportTabs">
+      <div data-t="attendance" class="${tab==='attendance'?'active':''}">Daily Attendance</div>
+      <div data-t="income" class="${tab==='income'?'active':''}">Monthly Income</div>
+      <div data-t="expired" class="${tab==='expired'?'active':''}">Expired Memberships</div>
+      <div data-t="newreg" class="${tab==='newreg'?'active':''}">New Registrations</div>
+      <div data-t="trainerperf" class="${tab==='trainerperf'?'active':''}">Trainer Performance</div>
+    </div>
+    <div id="reportBody"></div>
+  `;
+  const body = root.querySelector('#reportBody');
+  if(tab==='attendance'){
+    const today = todayISO();
+    const rows = DB.attendance.filter(a=>a.date===today);
+    body.innerHTML = card(`Attendance for ${today}`, tableHtml(['Member','Time Logged'], rows.map(a=>[escapeHtml(memberName(a.memberId)), 'Present'])) );
+  } else if(tab==='income'){
+    const byMonth = {};
+    DB.payments.filter(p=>p.status==='paid').forEach(p=>{
+      const key = p.date.slice(0,7);
+      byMonth[key] = (byMonth[key]||0) + Number(p.amount);
+    });
+    const rows = Object.keys(byMonth).sort().reverse().map(k=>[k, fmtMoney(byMonth[k])]);
+    body.innerHTML = card('Monthly Income', tableHtml(['Month','Revenue'], rows));
+  } else if(tab==='expired'){
+    const rows = DB.members.filter(m=>m.status==='expired');
+    body.innerHTML = card('Expired Memberships', tableHtml(['Member','Plan','Expired On','Phone'], rows.map(m=>[
+      escapeHtml(m.name), escapeHtml(planName(m.planId)), m.expiryDate, escapeHtml(m.phone||'—')
+    ])));
+  } else if(tab==='newreg'){
+    const cutoff = addDays(todayISO(), -30);
+    const rows = DB.members.filter(m=> m.joinDate >= cutoff).sort((a,b)=>b.joinDate.localeCompare(a.joinDate));
+    body.innerHTML = card('New Registrations (Last 30 Days)', tableHtml(['Member','Plan','Joined'], rows.map(m=>[
+      escapeHtml(m.name), escapeHtml(planName(m.planId)), m.joinDate
+    ])));
+  } else if(tab==='trainerperf'){
+    const rows = DB.trainers.map(t=>{
+      const assigned = DB.members.filter(m=>m.trainerId===t.id);
+      const active = assigned.filter(m=>m.status==='active').length;
+      const wps = DB.workoutPlans.filter(w=>w.trainerId===t.id).length;
+      const dps = DB.dietPlans.filter(w=>w.trainerId===t.id).length;
+      return [escapeHtml(t.name), assigned.length, active, wps, dps];
+    });
+    body.innerHTML = card('Trainer Performance', tableHtml(['Trainer','Assigned Members','Active','Workout Plans','Diet Plans'], rows));
+  }
+  root.querySelector('#reportTabs').addEventListener('click', e=>{
+    const t = e.target.closest('div[data-t]'); if(!t) return;
+    renderReports(root, t.dataset.t);
+  });
+}
+
+/* ---------- RENEWAL REMINDERS ---------- */
+MODULE_RENDERERS.reminders = function(root){
+  const upcoming = DB.members.filter(m=> m.status==='active' && daysBetween(todayISO(), m.expiryDate) <= 15)
+    .sort((a,b)=> a.expiryDate.localeCompare(b.expiryDate));
+  root.innerHTML = `
+    <div class="gms-topbar"><div><h2>Renewal Reminders</h2><div class="gms-sub">Members expiring within 15 days</div></div></div>
+    <div class="gms-card">
+      ${tableHtml(['Member','Phone','Plan','Expires','Days Left','Action'], upcoming.map(m=>{
+        const daysLeft = daysBetween(todayISO(), m.expiryDate);
+        const reminded = (DB.reminders||[]).includes(m.id+':'+m.expiryDate);
+        return [
+          escapeHtml(m.name), escapeHtml(m.phone||'—'), escapeHtml(planName(m.planId)), m.expiryDate,
+          daysLeft<=0?badge('Expired','bad'):badge(daysLeft+' days','warn'),
+          reminded ? badge('Reminded','ok') : `<button class="gms-btn gms-btn-outline gms-btn-sm" data-rem="${m.id}">Send Reminder</button>`
+        ];
+      }))}
+    </div>
+  `;
+  root.querySelectorAll('[data-rem]').forEach(b=> b.addEventListener('click', ()=>{
+    const m = getMember(b.dataset.rem);
+    DB.reminders = DB.reminders || [];
+    DB.reminders.push(m.id+':'+m.expiryDate);
+    saveDB(); toast(`Reminder sent to ${m.name} (simulated SMS/Email).`); goTo('reminders');
+  }));
+};
+</script>
+
+<script>
+/* =====================================================================
+   TRAINER MODULES
+===================================================================== */
+function myMembers(){ return DB.members.filter(m=>m.trainerId===SESSION.id); }
+
+MODULE_RENDERERS.t_dashboard = function(root){
+  const mine = myMembers();
+  root.innerHTML = `
+    <div class="gms-topbar"><div><h2>My Members</h2><div class="gms-sub">${mine.length} members assigned to you</div></div></div>
+    <div class="gms-stats">
+      ${statCard('Assigned Members', mine.length)}
+      ${statCard('Active', mine.filter(m=>m.status==='active').length)}
+      ${statCard('Expiring ≤7d', mine.filter(m=>m.status==='active' && daysBetween(todayISO(),m.expiryDate)<=7).length)}
+    </div>
+    <div class="gms-card">
+      ${tableHtml(['Member','Email','Phone','Plan','Expiry','Status'], mine.map(m=>[
+        escapeHtml(m.name), escapeHtml(m.email), escapeHtml(m.phone||'—'), escapeHtml(planName(m.planId)), m.expiryDate, statusBadge(m.status)
+      ]))}
+    </div>
+  `;
+};
+
+MODULE_RENDERERS.t_workouts = function(root){
+  const mine = myMembers().map(m=>m.id);
+  const plans = DB.workoutPlans.filter(w=> mine.includes(w.memberId));
+  root.innerHTML = `
+    <div class="gms-topbar"><div><h2>Workout Plans</h2><div class="gms-sub">Create & manage plans for your members</div></div>
+    <button class="gms-btn gms-btn-primary" id="addWpBtn" ${mine.length?'':'disabled'}>+ New Plan</button></div>
+    <div class="gms-card">
+      ${tableHtml(['Member','Title','Updated','Actions'], plans.map(w=>[
+        escapeHtml(memberName(w.memberId)), escapeHtml(w.title), w.updated,
+        `<div class="gms-actions">
+          <button class="gms-btn gms-btn-outline gms-btn-sm" data-view="${w.id}">View</button>
+          <button class="gms-btn gms-btn-outline gms-btn-sm" data-edit="${w.id}">Edit</button>
+          <button class="gms-btn gms-btn-danger gms-btn-sm" data-del="${w.id}">Delete</button>
+        </div>`
+      ]))}
+    </div>
+  `;
+  root.querySelector('#addWpBtn').addEventListener('click', ()=> openTrainerWorkoutForm());
+  root.querySelectorAll('[data-view]').forEach(b=> b.addEventListener('click', ()=> viewPlanDoc(DB.workoutPlans.find(w=>w.id===b.dataset.view), 'Workout Plan')));
+  root.querySelectorAll('[data-edit]').forEach(b=> b.addEventListener('click', ()=> openTrainerWorkoutForm(DB.workoutPlans.find(w=>w.id===b.dataset.edit))));
+  root.querySelectorAll('[data-del]').forEach(b=> b.addEventListener('click', ()=>{
+    confirmAction('Delete this workout plan?', ()=>{ DB.workoutPlans = DB.workoutPlans.filter(w=>w.id!==b.dataset.del); saveDB(); toast('Deleted.'); goTo('t_workouts'); });
+  }));
+};
+function openTrainerWorkoutForm(existing){
+  const mine = myMembers();
+  if(!existing && !mine.length){ toast('No members assigned yet.', true); return; }
+  openFormModal({
+    title: existing?'Edit Workout Plan':'New Workout Plan', wide:true,
+    fields:[
+      {key:'memberId', label:'Member', type:'select', options:mine.map(m=>({value:m.id,label:m.name})), value:existing&&existing.memberId, required:true},
+      {key:'title', label:'Title', required:true, value:existing&&existing.title},
+      {key:'content', label:'Plan Details', type:'textarea', required:true, value:existing&&existing.content},
+    ],
+    onSubmit(data){
+      if(existing){ Object.assign(existing, data, {updated:todayISO()}); toast('Updated.'); }
+      else { DB.workoutPlans.push({id:uid('wp'), trainerId:SESSION.id, ...data, updated:todayISO()}); toast('Workout plan created.'); }
+      saveDB(); goTo('t_workouts');
+    }
+  });
+}
+
+MODULE_RENDERERS.t_diets = function(root){
+  const mine = myMembers().map(m=>m.id);
+  const plans = DB.dietPlans.filter(w=> mine.includes(w.memberId));
+  root.innerHTML = `
+    <div class="gms-topbar"><div><h2>Diet Plans</h2><div class="gms-sub">Create & manage nutrition plans</div></div>
+    <button class="gms-btn gms-btn-primary" id="addDpBtn" ${mine.length?'':'disabled'}>+ New Plan</button></div>
+    <div class="gms-card">
+      ${tableHtml(['Member','Title','Updated','Actions'], plans.map(w=>[
+        escapeHtml(memberName(w.memberId)), escapeHtml(w.title), w.updated,
+        `<div class="gms-actions">
+          <button class="gms-btn gms-btn-outline gms-btn-sm" data-view="${w.id}">View</button>
+          <button class="gms-btn gms-btn-outline gms-btn-sm" data-edit="${w.id}">Edit</button>
+          <button class="gms-btn gms-btn-danger gms-btn-sm" data-del="${w.id}">Delete</button>
+        </div>`
+      ]))}
+    </div>
+  `;
+  root.querySelector('#addDpBtn').addEventListener('click', ()=> openTrainerDietForm());
+  root.querySelectorAll('[data-view]').forEach(b=> b.addEventListener('click', ()=> viewPlanDoc(DB.dietPlans.find(w=>w.id===b.dataset.view), 'Diet Plan')));
+  root.querySelectorAll('[data-edit]').forEach(b=> b.addEventListener('click', ()=> openTrainerDietForm(DB.dietPlans.find(w=>w.id===b.dataset.edit))));
+  root.querySelectorAll('[data-del]').forEach(b=> b.addEventListener('click', ()=>{
+    confirmAction('Delete this diet plan?', ()=>{ DB.dietPlans = DB.dietPlans.filter(w=>w.id!==b.dataset.del); saveDB(); toast('Deleted.'); goTo('t_diets'); });
+  }));
+};
+function openTrainerDietForm(existing){
+  const mine = myMembers();
+  if(!existing && !mine.length){ toast('No members assigned yet.', true); return; }
+  openFormModal({
+    title: existing?'Edit Diet Plan':'New Diet Plan', wide:true,
+    fields:[
+      {key:'memberId', label:'Member', type:'select', options:mine.map(m=>({value:m.id,label:m.name})), value:existing&&existing.memberId, required:true},
+      {key:'title', label:'Title', required:true, value:existing&&existing.title},
+      {key:'content', label:'Meal Details', type:'textarea', required:true, value:existing&&existing.content},
+    ],
+    onSubmit(data){
+      if(existing){ Object.assign(existing, data, {updated:todayISO()}); toast('Updated.'); }
+      else { DB.dietPlans.push({id:uid('dp'), trainerId:SESSION.id, ...data, updated:todayISO()}); toast('Diet plan created.'); }
+      saveDB(); goTo('t_diets');
+    }
+  });
+}
+
+MODULE_RENDERERS.t_progress = function(root){
+  const mine = myMembers().map(m=>m.id);
+  const rows = DB.progress.filter(p=> mine.includes(p.memberId)).sort((a,b)=>b.date.localeCompare(a.date));
+  root.innerHTML = `
+    <div class="gms-topbar"><div><h2>Progress Tracking</h2><div class="gms-sub">Record body measurements for your members</div></div>
+    <button class="gms-btn gms-btn-primary" id="addPgBtn" ${myMembers().length?'':'disabled'}>+ Log Entry</button></div>
+    <div class="gms-card">
+      ${tableHtml(['Member','Date','Weight','BMI','Chest','Waist','Arms'], rows.map(p=>[
+        escapeHtml(memberName(p.memberId)), p.date, p.weight, p.bmi, p.chest||'—', p.waist||'—', p.arms||'—'
+      ]))}
+    </div>
+  `;
+  root.querySelector('#addPgBtn').addEventListener('click', ()=>{
+    const mine2 = myMembers();
+    if(!mine2.length){ toast('No members assigned yet.', true); return; }
+    openFormModal({
+      title:'Log Progress Entry',
+      fields:[
+        {key:'memberId', label:'Member', type:'select', options:mine2.map(m=>({value:m.id,label:m.name})), required:true},
+        {key:'date', label:'Date', type:'date', required:true, value:todayISO()},
+        {key:'weight', label:'Weight (kg)', type:'number', step:'0.1', required:true},
+        {key:'bmi', label:'BMI', type:'number', step:'0.1', required:true},
+        {key:'chest', label:'Chest (in)', type:'number', step:'0.1'},
+        {key:'waist', label:'Waist (in)', type:'number', step:'0.1'},
+        {key:'arms', label:'Arms (in)', type:'number', step:'0.1'},
+      ],
+      onSubmit(data){ DB.progress.push({id:uid('pg'), ...data}); saveDB(); toast('Progress logged.'); goTo('t_progress'); }
+    });
+  });
+};
+
+MODULE_RENDERERS.t_schedule = function(root){
+  const rows = DB.sessions.filter(s=>s.trainerId===SESSION.id).sort((a,b)=> a.date.localeCompare(b.date));
+  root.innerHTML = `
+    <div class="gms-topbar"><div><h2>Session Schedule</h2><div class="gms-sub">Your upcoming training sessions</div></div>
+    <button class="gms-btn gms-btn-primary" id="addSesBtn" ${myMembers().length?'':'disabled'}>+ Schedule Session</button></div>
+    <div class="gms-card">
+      ${tableHtml(['Member','Date','Time','Note','Actions'], rows.map(s=>[
+        escapeHtml(memberName(s.memberId)), s.date, s.time, escapeHtml(s.note||'—'),
+        `<button class="gms-btn gms-btn-danger gms-btn-sm" data-del="${s.id}">Cancel</button>`
+      ]))}
+    </div>
+  `;
+  root.querySelector('#addSesBtn').addEventListener('click', ()=>{
+    const mine = myMembers();
+    if(!mine.length){ toast('No members assigned yet.', true); return; }
+    openFormModal({
+      title:'Schedule Session',
+      fields:[
+        {key:'memberId', label:'Member', type:'select', options:mine.map(m=>({value:m.id,label:m.name})), required:true},
+        {key:'date', label:'Date', type:'date', required:true, value:todayISO()},
+        {key:'time', label:'Time', type:'time', required:true, value:'07:00'},
+        {key:'note', label:'Note', type:'textarea'},
+      ],
+      onSubmit(data){ DB.sessions.push({id:uid('ses'), trainerId:SESSION.id, ...data}); saveDB(); toast('Session scheduled.'); goTo('t_schedule'); }
+    });
+  });
+  root.querySelectorAll('[data-del]').forEach(b=> b.addEventListener('click', ()=>{
+    DB.sessions = DB.sessions.filter(s=>s.id!==b.dataset.del); saveDB(); toast('Session cancelled.'); goTo('t_schedule');
+  }));
+};
+</script>
+
+<script>
+/* =====================================================================
+   MEMBER MODULES
+===================================================================== */
+function me(){ return getMember(SESSION.id); }
+
+MODULE_RENDERERS.m_dashboard = function(root){
+  const m = me();
+  const daysLeft = daysBetween(todayISO(), m.expiryDate);
+  root.innerHTML = `
+    <div class="gms-topbar"><div><h2>My Membership</h2><div class="gms-sub">Welcome back, ${escapeHtml(m.name)}</div></div></div>
+    <div class="gms-stats">
+      ${statCard('Plan', planName(m.planId))}
+      ${statCard('Status', m.status==='active'?'Active':'Expired')}
+      ${statCard('Expires On', m.expiryDate)}
+      ${statCard('Days Left', daysLeft>0?daysLeft:0)}
+    </div>
+    <div class="gms-grid2">
+      ${card('Membership Details', `
+        <div class="gms-progress-item"><span>Joined</span><b>${m.joinDate}</b></div>
+        <div class="gms-progress-item"><span>Plan</span><b>${escapeHtml(planName(m.planId))}</b></div>
+        <div class="gms-progress-item"><span>Trainer</span><b>${escapeHtml(trainerName(m.trainerId))}</b></div>
+        <div class="gms-progress-item"><span>Status</span>${statusBadge(m.status)}</div>
+      `)}
+      ${card('Latest Progress', (()=>{
+        const rows = DB.progress.filter(p=>p.memberId===m.id).sort((a,b)=>b.date.localeCompare(a.date));
+        if(!rows.length) return `<div class="gms-empty">No progress entries logged yet.</div>`;
+        const latest = rows[0];
+        return `<div class="gms-progress-item"><span>Weight</span><b>${latest.weight} kg</b></div>
+          <div class="gms-progress-item"><span>BMI</span><b>${latest.bmi}</b></div>
+          <div class="gms-progress-item"><span>Last Updated</span><b>${latest.date}</b></div>`;
+      })())}
+    </div>
+  `;
+};
+
+MODULE_RENDERERS.m_workout = function(root){
+  const plans = DB.workoutPlans.filter(w=>w.memberId===SESSION.id).sort((a,b)=>b.updated.localeCompare(a.updated));
+  root.innerHTML = `
+    <div class="gms-topbar"><div><h2>My Workout Plan</h2><div class="gms-sub">Assigned by your trainer</div></div></div>
+    ${plans.length ? plans.map(p=> card(p.title, `<div class="gms-plan-body">${escapeHtml(p.content)}</div>`, `<span class="gms-sub">Updated ${p.updated}</span>`)).join('') : `<div class="gms-card"><div class="gms-empty">No workout plan assigned yet. Ask your trainer!</div></div>`}
+  `;
+};
+
+MODULE_RENDERERS.m_diet = function(root){
+  const plans = DB.dietPlans.filter(w=>w.memberId===SESSION.id).sort((a,b)=>b.updated.localeCompare(a.updated));
+  root.innerHTML = `
+    <div class="gms-topbar"><div><h2>My Diet Plan</h2><div class="gms-sub">Assigned by your trainer</div></div></div>
+    ${plans.length ? plans.map(p=> card(p.title, `<div class="gms-diet-body">${escapeHtml(p.content)}</div>`, `<span class="gms-sub">Updated ${p.updated}</span>`)).join('') : `<div class="gms-card"><div class="gms-empty">No diet plan assigned yet. Ask your trainer!</div></div>`}
+  `;
+};
+
+MODULE_RENDERERS.m_attendance = function(root){
+  const rows = DB.attendance.filter(a=>a.memberId===SESSION.id).sort((a,b)=>b.date.localeCompare(a.date));
+  root.innerHTML = `
+    <div class="gms-topbar"><div><h2>Attendance History</h2><div class="gms-sub">${rows.length} sessions logged</div></div></div>
+    <div class="gms-card">${tableHtml(['Date','Status'], rows.map(a=>[a.date, badge('Present','ok')]))}</div>
+  `;
+};
+
+MODULE_RENDERERS.m_payments = function(root){
+  const rows = DB.payments.filter(p=>p.memberId===SESSION.id).sort((a,b)=>b.date.localeCompare(a.date));
+  root.innerHTML = `
+    <div class="gms-topbar"><div><h2>Payment History</h2><div class="gms-sub">Invoices and receipts</div></div></div>
+    <div class="gms-card">
+      ${tableHtml(['Date','Plan','Amount','Status','Receipt'], rows.map(p=>[
+        p.date, escapeHtml(planName(p.planId)), fmtMoney(p.amount), statusBadge(p.status),
+        `<button class="gms-btn gms-btn-outline gms-btn-sm" data-receipt="${p.id}">View / Print</button>`
+      ]))}
+    </div>
+  `;
+  root.querySelectorAll('[data-receipt]').forEach(b=> b.addEventListener('click', ()=> showReceipt(b.dataset.receipt)));
+};
+
+MODULE_RENDERERS.m_profile = function(root){
+  const m = me();
+  root.innerHTML = `
+    <div class="gms-topbar"><div><h2>My Profile</h2><div class="gms-sub">Update your personal details</div></div></div>
+    <div class="gms-card" style="max-width:520px;">
+      <form id="profileForm">
+        <div class="gms-field"><label>Full Name</label><input type="text" name="name" value="${escapeHtml(m.name)}" required></div>
+        <div class="gms-field"><label>Email</label><input type="email" name="email" value="${escapeHtml(m.email)}" required></div>
+        <div class="gms-field"><label>Phone</label><input type="text" name="phone" value="${escapeHtml(m.phone||'')}"></div>
+        <div class="gms-field"><label>New Password (leave blank to keep current)</label><input type="password" name="password" placeholder="••••••••"></div>
+        <button type="submit" class="gms-btn gms-btn-primary">Save Changes</button>
+      </form>
+    </div>
+  `;
+  root.querySelector('#profileForm').addEventListener('submit', e=>{
+    e.preventDefault();
+    const f = e.target;
+    m.name = f.name.value.trim();
+    m.email = f.email.value.trim();
+    m.phone = f.phone.value.trim();
+    if(f.password.value) m.password = f.password.value;
+    saveDB();
+    toast('Profile updated.');
+    document.getElementById('gmsUserName').textContent = m.name;
+    document.getElementById('gmsAvatar').textContent = m.name.charAt(0).toUpperCase();
+  });
+};
+</script>
+
+</body>
+</html>
